@@ -54,340 +54,228 @@
 @media(max-width:740px){.brand-logo-large{width:70px;height:70px}.case-result-grid{grid-template-columns:1fr 1fr}.photo-lightbox{padding:14px}.photo-lightbox-close{right:10px;top:10px}}
 </style>
 </head>
-<!-- === MÓDULO INTEGRADO: EURO-SMART AI (GEMINI) === -->
-<style>
-  #es-ai-nav-btn {
-    margin-top: 6px;
-    background: linear-gradient(90deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.24));
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    color: #ffffff;
-  }
-  #es-ai-nav-btn:hover {
-    background: linear-gradient(90deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.4));
-  }
-  #es-ai-panel {
-    position: fixed; left: 252px; bottom: 20px; width: 410px; max-width: calc(100vw - 32px);
-    background: #ffffff; border: 1px solid #dbe3ee; border-radius: 18px;
-    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24); z-index: 99999;
-    display: none; flex-direction: column; overflow: hidden;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  #es-ai-panel.open { display: flex; }
-  @media (max-width: 860px) {
-    #es-ai-panel { left: 16px; right: 16px; width: auto; bottom: 16px; }
-  }
-  .es-ai-head {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
-    color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-  }
-  .es-ai-id { display: flex; align-items: center; gap: 11px; }
-  .es-ai-badge {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: rgba(255,255,255,0.12); display: grid; place-items: center;
-  }
-  .es-ai-title { font-size: 14px; font-weight: 700; display: block; }
-  .es-ai-sub { font-size: 11px; color: #cbd5e1; display: block; margin-top: 1px; }
-  #es-ai-chat {
-    padding: 14px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    background: #f8fafc; font-size: 13px; line-height: 1.5;
-  }
-  .es-msg { padding: 10px 13px; border-radius: 13px; max-width: 90%; white-space: pre-wrap; word-break: break-word; }
-  .es-msg.ai { background: #ffffff; border: 1px solid #e2e8f0; color: #0f172a; align-self: flex-start; }
-  .es-msg.me { background: #1d4ed8; color: #ffffff; align-self: flex-end; }
-  .es-chips {
-    display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto;
-    background: #ffffff; border-top: 1px solid #eef2f6;
-  }
-  .es-chips button {
-    font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 999px;
-    border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b;
-    cursor: pointer; white-space: nowrap;
-  }
-  .es-chips button:hover { background: #e2e8f0; }
-  .es-ai-form { display: flex; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; }
-  .es-ai-form input {
-    flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 11px;
-    font-size: 13px; outline: none;
-  }
-  .es-ai-form button {
-    background: #1d4ed8; color: #fff; border: none; border-radius: 10px;
-    padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
-  .es-ai-foot {
-    font-size: 10.5px; color: #64748b; text-align: center; padding: 6px 10px;
-    background: #f8fafc; border-top: 1px solid #eef2f6;
-  }
-</style>
-
-<div id="es-ai-panel">
-  <div class="es-ai-head">
-    <div class="es-ai-id">
-      <div class="es-ai-badge">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2C12.5 7.4 16.6 11.5 22 12C16.6 12.5 12.5 16.6 12 22C11.5 16.6 7.4 12.5 2 12C7.4 11.5 11.5 7.4 12 2Z" fill="#60A5FA"/>
-        </svg>
-      </div>
-      <div>
-        <span class="es-ai-title">EURO-SMART AI · Gemini</span>
-        <span class="es-ai-sub">Copiloto CEDI &amp; PQRSF · Eurocerámica</span>
-      </div>
-    </div>
-    <button type="button" onclick="document.getElementById('es-ai-panel').classList.remove('open')" style="background:none;border:none;color:#cbd5e1;font-size:18px;cursor:pointer;">✕</button>
-  </div>
-  <div id="es-ai-chat">
-    <div class="es-msg ai">¡Hola, equipo! Soy <strong>EURO-SMART AI</strong>, el copiloto inteligente integrado en nuestro sistema. Puedo analizar la saturación del CEDI, revisar desviaciones de ventas o redactar respuestas para PQRSF.</div>
-  </div>
-  <div class="es-chips">
-    <button type="button" onclick="sendEuroAI('Analiza la ocupación del período activo, dime qué referencias están en rojo o amarillo y qué acciones recomiendas.')">📊 Riesgos CEDI</button>
-    <button type="button" onclick="sendEuroAI('Resume las mayores desviaciones entre ventas reales y pronóstico del período activo.')">📈 Desviaciones</button>
-    <button type="button" onclick="sendEuroAI('Resume las PQRSF pendientes y redacta una respuesta cordial modelo para el cliente.')">🎧 Gestión PQRSF</button>
-    <button type="button" onclick="sendEuroAI('Redacta un resumen ejecutivo corto para enviar por WhatsApp al comité S&OP.')">💬 Reporte S&amp;OP</button>
-  </div>
-  <form class="es-ai-form" onsubmit="event.preventDefault(); const i=document.getElementById('es-ai-q'); sendEuroAI(i.value); i.value='';">
-    <input id="es-ai-q" type="text" placeholder="Consulta sobre inventario, ventas o PQRSF..." />
-    <button type="submit">Enviar</button>
-  </form>
-  <div class="es-ai-foot">Integrado con Gemini API · Co-creado con Logística Eurocerámica</div>
+<body>
+<div id="loginScreen" class="login-screen">
+ <div class="login-brand">
+  <div class="brand-lockup"><img class="brand-logo-large" src="logo-euroceramica.png" alt="Logo Eurocerámica"><div><div class="brand-name">EURO-SMART CEDI</div><div class="brand-sub">Gestión integral · Eurocerámica</div></div></div>
+  <h1 class="login-title">Una operación conectada.<br><span>Decisiones más claras.</span></h1>
+  <p class="login-copy">Una sola vista para conectar el pronóstico, las ventas reales, la producción programada y la capacidad del CEDI.</p>
+  <div class="login-points"><span>Forecast vs. real</span><span>Control preventivo</span><span>Histórico mensual</span><span>Trabajo colaborativo</span></div>
+ </div>
+ <div class="login-side"><div class="login-card">
+  <div class="eyebrow">Acceso al sistema</div><h2>Bienvenido a EURO-SMART</h2><p>Inicia sesión en el espacio compartido de tu equipo.</p>
+  <div class="field"><label for="apiBaseLogin">URL del servidor compartido</label><input id="apiBaseLogin" placeholder="https://tu-api.onrender.com" autocomplete="url"></div>
+  <div class="field"><label for="usernameLogin">Usuario</label><input id="usernameLogin" placeholder="Ej. logistica" autocomplete="username"></div>
+  <div class="field"><label for="passwordLogin">Contraseña</label><input id="passwordLogin" type="password" placeholder="Tu contraseña" autocomplete="current-password"></div>
+  <button class="btn primary full" id="sharedLoginBtn">Ingresar al espacio compartido →</button>
+  <div class="login-divider">o prueba el aplicativo</div>
+  <button class="btn full" id="localLoginBtn">Entrar en modo local de demostración</button>
+  <div id="loginError" class="notice-line">El modo compartido requiere desplegar el backend y conectar una base de datos PostgreSQL. El modo local guarda los cambios en este navegador.</div>
+ </div></div>
 </div>
+<div id="appShell" class="app-shell hidden">
+ <header class="topbar">
+  <div class="top-left"><div class="top-logo"><img src="logo-euroceramica.png" alt="Eurocerámica"></div><div><div class="top-title">EURO-SMART CEDI 4.4</div><div class="top-sub">Gestión integral · Eurocerámica</div></div></div>
+  <div class="top-right">
+   <div class="month-wrap"><label for="monthSelect">PERÍODO</label><select id="monthSelect"></select></div>
+   <button class="btn small ghost" id="syncBtn">↻ Sincronizar</button>
+   <div class="user-chip"><div class="avatar" id="userAvatar">U</div><div><div class="user-name" id="userName">Usuario</div><div class="user-role" id="userRole">Local</div></div></div>
+   <button class="btn small" id="logoutBtn">Salir</button>
+  </div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="side-label">Centro de control</div>
+   <button class="nav-btn active" data-view="dashboard"><span class="ico">▦</span> Resumen ejecutivo</button>
+   <button class="nav-btn" data-view="forecast"><span class="ico">◎</span> Forecast vs. real</button>
+   <button class="nav-btn" data-view="cedi"><span class="ico">▤</span> Control del CEDI</button>
+   <button class="nav-btn" data-view="history"><span class="ico">◷</span> Histórico mensual</button>
+    <button class="nav-btn" data-view="service"><span class="ico">♡</span> Servicio al cliente / PQRSF</button>
+   <div class="side-label">Administración</div>
+   <button class="nav-btn" data-view="data"><span class="ico">⇧</span> Datos e importación</button>
+   <button class="nav-btn" data-view="settings"><span class="ico">⚙</span> Configuración</button>
+   <div class="side-bottom"><strong>Gestión integral Eurocerámica</strong><span>Ventas · Producción · Logística · Servicio</span><div id="sideSync" class="sync-status local" style="margin-top:10px"><i></i> Modo local</div></div>
+  </aside>
+  <main class="content">
+   <section class="section active" id="view-dashboard">
+    <div class="page-head"><div><div class="eyebrow">Visión ejecutiva · <span id="dashMonthLabel">Noviembre 2026</span></div><h1>Resumen de la operación</h1><p>Consulta de un vistazo cómo va el CEDI y cuáles referencias necesitan atención.</p></div><div class="page-actions"><button class="btn" id="saveCutBtn">✓ Guardar corte mensual</button><button class="btn primary" id="alertBtn">◉ Preparar alerta WhatsApp</button></div></div>
+    <div class="grid kpis" id="dashboardKpis"></div>
+    <div class="grid dash-grid">
+     <article class="panel panel-chart"><div class="panel-head"><div><h3 class="panel-title">Ocupación proyectada por período</h3><p class="panel-sub">Comparación ponderada: stock proyectado total ÷ capacidad total.</p></div><span class="tag">HISTÓRICO</span></div><div class="month-bars" id="monthBars"></div><div class="chart-legend"><span><i class="legend-dot" style="background:#176fc1"></i>Ocupación global</span><span><i class="legend-dot" style="background:#159c9a"></i>Período activo</span></div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Meta de almacenamiento</h3><p class="panel-sub">Objetivo empresarial: permanecer por debajo del 75 %.</p></div><span class="tag">META</span></div><div id="occupancyBlock"></div></article>
+    </div>
+    <div class="grid two-col"><article class="panel"><div class="panel-head"><div><h3 class="panel-title">Referencias prioritarias</h3><p class="panel-sub">Mayor ocupación proyectada que requiere revisión.</p></div><span class="tag">TOP RIESGOS</span></div><div id="priorityList" class="priority-list"></div></article><article class="panel"><div class="panel-head"><div><h3 class="panel-title">Lectura para la reunión S&amp;OP</h3><p class="panel-sub">Indicadores que conectan las áreas.</p></div></div><div id="sopReadout" class="priority-list"></div></article></div>
+   </section>
+   <section class="section" id="view-forecast">
+    <div class="page-head"><div><div class="eyebrow">Planeación de la demanda · <span class="month-label"></span></div><h1>Pronóstico frente a ventas reales</h1><p>Compara lo que esperábamos vender con lo que realmente se vendió.</p></div><div class="page-actions"><button class="btn" id="exportForecastBtn">↓ Exportar comparación CSV</button></div></div>
+    <div class="grid kpis" id="forecastKpis"></div>
+    <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Comparación por referencia</h3><p class="panel-sub">Ventas reales − pronóstico. Un valor positivo indica demanda superior a lo esperado.</p></div><span class="tag" id="salesCaptureTag">0 / 49 capturadas</span></div><div class="role-note" id="forecastPermission">Ventas puede actualizar pronóstico y ventas finiquitadas. Otros perfiles conservan acceso de consulta.</div><div class="toolbar"><input id="forecastSearch" placeholder="Buscar producto…"><select id="forecastFilter"><option value="all">Todas las referencias</option><option value="pending">Ventas pendientes</option><option value="over">Venta real mayor</option><option value="under">Venta real menor</option><option value="equal">Coincide con forecast</option></select></div><div class="table-wrap"><table><thead><tr><th>Producto / ID</th><th>Pronóstico</th><th>Ventas finiquitadas</th><th>Desviación</th><th>Error absoluto</th><th>Error %</th><th>Lectura</th></tr></thead><tbody id="forecastRows"></tbody></table></div><div class="sub-note" id="forecastFoot"></div></article>
+   </section>
+   <section class="section" id="view-cedi">
+    <div class="page-head"><div><div class="eyebrow">Inventario · Producción programada · Capacidad</div><h1>Inventario y capacidad del CEDI</h1><p>Revisa y actualiza inventario, producción programada y espacio disponible.</p></div><div class="page-actions"><button class="btn" id="newProductBtn">＋ Agregar referencia</button><button class="btn" id="exportCediBtn">↓ Exportar CEDI CSV</button></div></div>
+    <div class="grid kpis" id="cediKpis"></div>
+    <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Inventario y capacidad por referencia</h3><p class="panel-sub">Los campos editables dependen del perfil del usuario y se guardan en el período activo.</p></div><span class="tag">49 REGISTROS INICIALES</span></div><div class="role-note" id="cediPermission">Logística actualiza inventario y capacidad de almacenamiento. Producción actualiza la producción programada.</div><div class="toolbar"><input id="cediSearch" placeholder="Buscar referencia…"><select id="cediStatus"><option value="all">Todos los estados</option><option value="ROJO">Rojo · Saturado</option><option value="AMARILLO">Amarillo · Precaución</option><option value="VERDE">Verde · Normal</option><option value="SIN">Sin capacidad</option></select></div><div class="table-wrap"><table><thead><tr><th>Producto / ID</th><th>Inventario actual</th><th>Producción programada</th><th>Pronóstico venta</th><th>Stock proyectado</th><th>Cap. almacenamiento</th><th>Ocupación</th><th>Cap. máx. planta*</th><th>Estado</th></tr></thead><tbody id="cediRows"></tbody></table></div><div class="sub-note">* Capacidad máxima de planta es un dato independiente y opcional. No se utiliza en la fórmula del stock proyectado. Completarlo permite medir el uso de capacidad de producción.</div></article>
+   </section>
+   <section class="section" id="view-history">
+    <div class="page-head"><div><div class="eyebrow">Trazabilidad · Cortes mensuales</div><h1>Historial por mes</h1><p>Consulta cómo cambió la operación y compara los datos de cada mes.</p></div><div class="page-actions"><button class="btn primary" id="nextMonthBtn">＋ Crear mes siguiente</button></div></div>
+    <div class="history-grid" id="historyCards"></div>
+    <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Registro de períodos</h3><p class="panel-sub">Los cambios guardados quedan asociados al usuario y fecha cuando está conectado al servidor compartido.</p></div></div><div class="table-wrap"><table><thead><tr><th>Período</th><th>Referencias</th><th>Inventario</th><th>Stock proyectado</th><th>Ocupación</th><th>Rojos</th><th>Amarillos</th><th>Verdes</th><th>WAPE</th><th>Ventas capturadas</th><th>Actualizado por</th><th>Acción</th></tr></thead><tbody id="historyRows"></tbody></table></div></article>
+   </section>
+
+   <section class="section" id="view-service">
+    <div class="page-head"><div><div class="eyebrow">Relación con el cliente · <span id="servicePeriodLabel">Todos los períodos</span></div><h1>Servicio al cliente · PQRSF</h1><p>Registra peticiones, quejas, reclamos, sugerencias y felicitaciones; consulta el avance y el resultado de cada gestión.</p></div><div class="page-actions"><button class="btn" id="refreshCasesBtn">↻ Actualizar registros</button><button class="btn primary" id="newCaseBtn">＋ Registrar PQRSF</button></div></div>
+    <div class="grid kpis" id="serviceKpis"></div>
+    <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Solicitudes y casos registrados</h3><p class="panel-sub">Busca por cliente o descripción y filtra por período, tipo o estado.</p></div><span class="tag" id="serviceCountTag">0 registros</span></div>
+     <div class="role-note" id="servicePermission">Servicio al Cliente y Administrador pueden registrar y gestionar PQRSF. Los demás perfiles pueden consultar.</div>
+     <div class="toolbar"><input id="caseSearch" placeholder="Buscar por cliente, contacto o descripción…"><select id="casePeriodFilter"><option value="all">Todos los períodos</option></select><select id="caseTypeFilter"><option value="all">Todos los tipos PQRSF</option><option>Petición</option><option>Queja</option><option>Reclamo</option><option>Sugerencia</option><option>Felicitación</option><option>Por clasificar</option></select><select id="caseStatusFilter"><option value="all">Todos los estados</option><option>Pendiente</option><option>En revisión</option><option>En gestión</option><option>Resuelto</option><option>Cerrado</option></select><select id="caseCategoryFilter"><option value="all">Todas las categorías</option><option>Por clasificar</option><option>Daño físico</option><option>Variación de tono</option><option>Acabado superficial</option><option>Medida o geometría</option><option>Otro</option></select></div>
+     <div class="table-wrap"><table><thead><tr><th>Caso / cliente</th><th>Tipo PQRSF</th><th>Contacto</th><th>Descripción</th><th>Categoría</th><th>Evidencia</th><th>Estado</th><th>Responsable</th><th>Acción</th></tr></thead><tbody id="serviceRows"></tbody></table></div><div class="sub-note" id="serviceFoot"></div>
+    </article>
+    <div class="grid two-col" style="margin-top:16px"><article class="panel"><div class="panel-head"><div><h3 class="panel-title">Solicitudes por tipo</h3><p class="panel-sub">Permite ver tanto los casos por resolver como los aportes positivos.</p></div></div><div id="caseTypeBreakdown" class="case-breakdown"></div></article><article class="panel"><div class="panel-head"><div><h3 class="panel-title">Resultados de gestión</h3><p class="panel-sub">Control de lo que ya tiene seguimiento y solución documentada.</p></div></div><div id="caseManagementSummary" class="case-result-grid"></div></article></div>
+    <article class="panel" style="margin-top:16px"><div class="panel-head"><div><h3 class="panel-title">Casos por categoría de producto</h3><p class="panel-sub">Detalle de las categorías usadas para clasificar las novedades de producto.</p></div></div><div id="caseCategoryBreakdown" class="priority-list"></div></article>
+   </section>
+   <section class="section" id="view-data">
+    <div class="page-head"><div><div class="eyebrow">Gobierno de datos · Calidad de información</div><h1>Cargar Excel y respaldos</h1><p>Sube el forecast de un mes o descarga una copia de seguridad de la información.</p></div></div>
+    <div class="grid settings-grid">
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Importar Excel o CSV</h3><p class="panel-sub">La primera hoja del archivo se leerá por los nombres de sus columnas.</p></div><span class="tag">MES ACTIVO</span></div><div class="field"><label for="importFile">Seleccionar archivo (.xlsx, .xls o .csv)</label><input type="file" id="importFile" accept=".xlsx,.xls,.csv"></div><div class="helpbox">La importación reemplaza únicamente las filas del período seleccionado. Las ventas reales se reconocen en columnas como “Ventas realizadas” o “Ventas reales”. La columna “Capacidad de Producción” se interpreta como producción programada.</div><button class="btn primary" id="importBtn">Importar al período activo</button><div class="field" style="margin-top:16px"><label>Formato esperado</label><div class="small muted">Producto o Referencia · Pronóstico de ventas · Inventario actual · Producción programada · Capacidad de almacenamiento · Ventas realizadas (opcional) · Capacidad máxima de planta (opcional).</div></div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Respaldos y exportación</h3><p class="panel-sub">Conserva una copia de seguridad fuera del navegador.</p></div></div><div class="priority-list"><div class="priority-item"><div class="priority-bar" style="background:var(--blue)"></div><div><div class="priority-name">Respaldo de todo el histórico</div><div class="priority-sub">Incluye datos, configuración y períodos.</div></div><button class="btn small" id="backupBtn">Descargar JSON</button></div><div class="priority-item"><div class="priority-bar" style="background:var(--teal)"></div><div><div class="priority-name">Restaurar respaldo</div><div class="priority-sub">En modo compartido, solo administrador.</div></div><button class="btn small" id="restoreBtn">Restaurar</button></div><input class="hidden" type="file" id="restoreFile" accept=".json"></div><div class="helpbox">En modo local el respaldo queda en tu computador. En modo compartido la base de datos del servidor es la fuente común; el JSON sirve como copia independiente.</div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Calidad del archivo actual</h3><p class="panel-sub">Validaciones de estructura y datos cargados.</p></div></div><div id="dataQuality"></div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Actividad reciente</h3><p class="panel-sub">Trazabilidad disponible en esta sesión y en el histórico del servidor.</p></div></div><div id="activityLog" class="priority-list"></div></article>
+    </div>
+   </section>
+   <section class="section" id="view-settings">
+    <div class="page-head"><div><div class="eyebrow">Reglas · Usuarios · Integraciones</div><h1>Configuración</h1><p>Administra las reglas del sistema y la conexión compartida. Los usuarios se gestionan en esta sección.</p></div></div>
+    <div class="grid settings-grid">
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Reglas de diagnóstico</h3><p class="panel-sub">Semáforo de ocupación del almacenamiento.</p></div></div><div class="form-grid"><div class="field"><label for="yellowThreshold">Umbral amarillo (%)</label><input type="number" id="yellowThreshold" min="1" max="99"></div><div class="field"><label for="redThreshold">Umbral rojo (%)</label><input type="number" id="redThreshold" min="2" max="100"></div><div class="field"><label for="targetOccupancy">Meta global (%)</label><input type="number" id="targetOccupancy" min="1" max="99"></div><div class="field"><label for="phoneInput">WhatsApp destino</label><input id="phoneInput"></div></div><button class="btn primary" id="saveSettingsBtn">Guardar configuración</button><div class="helpbox">Inicialmente: amarillo ≥ 70 %, rojo ≥ 90 % y meta global inferior al 75 %. La ocupación global se calcula con totales, no con el promedio simple de porcentajes.</div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Conexión multiusuario</h3><p class="panel-sub">Sincronización de información compartida.</p></div><span class="tag" id="connectionTag">LOCAL</span></div><div class="field"><label for="apiBaseSettings">URL del backend</label><input id="apiBaseSettings" placeholder="https://tu-api.onrender.com"></div><div class="small muted" id="connectionText">Modo local: cambios guardados únicamente en este navegador.</div><div class="page-actions" style="margin-top:12px"><button class="btn" id="testConnectionBtn">Probar conexión</button><button class="btn" id="reconnectBtn">Conectar servidor</button></div><div class="helpbox">Para el trabajo compartido se requiere un servidor Node.js y una base de datos PostgreSQL. No escribas tokens de Meta ni contraseñas dentro del HTML.</div></article>
+     <article class="panel" id="userAdminPanel"><div class="panel-head"><div><h3 class="panel-title">Usuarios del equipo</h3><p class="panel-sub">Perfiles de Ventas, Producción, Logística y Servicio al Cliente.</p></div><span class="tag">ADMINISTRADOR</span></div><div class="form-grid"><div class="field"><label for="newUserName">Usuario</label><input id="newUserName" placeholder="Ej. ventas01"></div><div class="field"><label for="newFullName">Nombre completo</label><input id="newFullName" placeholder="Nombre del colaborador"></div><div class="field"><label for="newUserPassword">Contraseña inicial</label><input id="newUserPassword" type="password" placeholder="Mínimo 12 caracteres"></div><div class="field"><label for="newUserRole">Perfil</label><select id="newUserRole"><option value="ventas">Ventas</option><option value="produccion">Producción</option><option value="logistica">Logística</option><option value="servicio">Servicio al Cliente</option><option value="admin">Administrador</option></select></div></div><button class="btn primary" id="createUserBtn">Crear usuario</button><div id="usersList" class="priority-list" style="margin-top:14px"></div><div class="helpbox">Ventas: pronóstico y ventas finiquitadas. Producción: producción programada y capacidad máxima de planta. Logística: inventario actual y capacidad de almacenamiento. Servicio al Cliente: registro y seguimiento de novedades. Administrador: gestión completa.</div></article>
+     <article class="panel"><div class="panel-head"><div><h3 class="panel-title">Canal de alertas</h3><p class="panel-sub">WhatsApp hacia el número de operación indicado.</p></div></div><p class="small muted">El botón “Preparar alerta WhatsApp” abre una conversación con un resumen del período y las referencias críticas. Para enviar automáticamente sin intervención, conecta este backend a WhatsApp Cloud API con credenciales de Meta en variables de entorno.</p><button class="btn teal" id="testWhatsappBtn">Preparar mensaje de prueba</button><div class="helpbox">El número de destino se conserva en la configuración del sistema. El envío manual por wa.me requiere pulsar Enviar en WhatsApp.</div></article>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="photoLightbox" class="photo-lightbox hidden" role="dialog" aria-modal="true" aria-label="Fotografía ampliada"><button type="button" class="photo-lightbox-close" id="closePhotoLightbox">Cerrar ✕</button><img id="photoLightboxImage" alt="Evidencia ampliada"></div>
+<div id="productModal" class="modal-backdrop hidden"><div class="modal"><div class="eyebrow">Nueva referencia</div><h2>Agregar producto al período</h2><p class="muted small">Se agrega como una nueva fila. No se fusionarán nombres repetidos.</p><div class="field"><label for="newProductName">Nombre exacto del producto</label><input id="newProductName" placeholder="Nombre como aparece en el maestro"></div><div class="form-grid"><div class="field"><label for="newProductForecast">Pronóstico de ventas</label><input id="newProductForecast" type="number" min="0" value="0"></div><div class="field"><label for="newProductInventory">Inventario actual</label><input id="newProductInventory" type="number" min="0" value="0"></div><div class="field"><label for="newProductProduction">Producción programada</label><input id="newProductProduction" type="number" min="0" value="0"></div><div class="field"><label for="newProductCapacity">Capacidad almacenamiento</label><input id="newProductCapacity" type="number" min="0" value="0"></div></div><div class="modal-actions"><button class="btn" id="cancelProductBtn">Cancelar</button><button class="btn primary" id="confirmProductBtn">Agregar referencia</button></div></div></div>
+
+<div id="caseModal" class="modal-backdrop hidden"><div class="modal case-modal"><div class="eyebrow" id="caseModalEyebrow">Servicio al cliente</div><h2 id="caseModalTitle">Registrar PQRSF</h2><p class="muted small">Clasifica el tipo de solicitud y registra solo información confirmada. Puedes dejar pendientes los datos que aún no tengas.</p><input type="hidden" id="caseId"><div class="form-grid"><div class="field"><label for="caseName">Nombre completo *</label><input id="caseName" maxlength="120" required></div><div class="field"><label for="casePhone">Celular</label><input id="casePhone" maxlength="40"></div><div class="field"><label for="caseEmail">Correo</label><input id="caseEmail" type="email" maxlength="160"></div><div class="field"><label for="casePeriod">Período *</label><input id="casePeriod" type="month" value="2026-12" required></div><div class="field"><label for="casePQRSFType">Tipo PQRSF *</label><select id="casePQRSFType" required><option value="">Selecciona el tipo</option><option>Petición</option><option>Queja</option><option>Reclamo</option><option>Sugerencia</option><option>Felicitación</option><option>Por clasificar</option></select></div><div class="field"><label for="caseChannel">Canal de recepción</label><select id="caseChannel"><option value="">Sin especificar</option><option>WhatsApp</option><option>Teléfono</option><option>Correo electrónico</option><option>Presencial</option><option>Página web</option><option>Otro</option></select></div><div class="field"><label for="caseReference">Referencia del producto</label><input id="caseReference" maxlength="100" placeholder="Código o nombre del producto"></div><div class="field"><label for="caseOrder">Factura o pedido</label><input id="caseOrder" maxlength="100"></div><div class="field"><label for="caseCategory">Categoría</label><select id="caseCategory"><option>Por clasificar</option><option>Daño físico</option><option>Variación de tono</option><option>Acabado superficial</option><option>Medida o geometría</option><option>Otro</option></select></div><div class="field"><label for="casePriority">Prioridad</label><select id="casePriority"><option value="">Sin definir</option><option>Baja</option><option selected>Media</option><option>Alta</option><option>Urgente</option></select></div><div class="field"><label for="caseStatus">Estado</label><select id="caseStatus"><option>Pendiente</option><option>En revisión</option><option>En gestión</option><option>Resuelto</option><option>Cerrado</option></select></div><div class="field"><label for="caseOwner">Responsable</label><input id="caseOwner" maxlength="120" placeholder="Persona encargada"></div><div class="field"><label for="caseReceivedDate">Fecha de recepción</label><input id="caseReceivedDate" type="date"></div><div class="field"><label for="caseClosedDate">Fecha de cierre</label><input id="caseClosedDate" type="date"></div></div><div class="field"><label for="caseNovelty">Descripción de la solicitud *</label><textarea id="caseNovelty" rows="2" maxlength="500" required placeholder="¿Qué solicita, reporta, sugiere o reconoce el cliente?"></textarea></div><div class="field"><label for="caseDescription">Contexto adicional</label><textarea id="caseDescription" rows="2" maxlength="1500" placeholder="Información complementaria confirmada"></textarea></div><div class="field"><label for="caseResolution">Resultado o solución aplicada</label><textarea id="caseResolution" rows="2" maxlength="1500" placeholder="Escribe el resultado cuando la gestión termine"></textarea></div><div class="field"><label for="caseManagementNote">Gestión realizada en esta actualización</label><textarea id="caseManagementNote" rows="2" maxlength="1500" placeholder="Ej. Se contactó al cliente, se validó el pedido y se acordó…"></textarea></div><div class="case-timeline-wrap"><h3>Historial de gestiones</h3><div id="caseTimeline" class="case-timeline"><div class="small muted">Todavía no hay gestiones registradas.</div></div></div><div class="field"><label for="casePhotos">Evidencia fotográfica (hasta 4 imágenes)</label><input id="casePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><div class="small muted">Las fotografías se reducen antes de guardarse y se pueden ampliar dentro del aplicativo.</div><div id="casePhotoPreview" class="case-photo-grid"></div></div><div class="modal-actions"><button class="btn" id="cancelCaseBtn">Cancelar</button><button class="btn primary" id="saveCaseBtn">Guardar registro</button></div></div></div>
 
 <script>
-  (function mountEuroAINav() {
-    const injectBtn = () => {
-      const side = document.querySelector('.sidebar');
-      if (!side || document.getElementById('es-ai-nav-btn')) return;
-      const lbl = document.createElement('div');
-      lbl.className = 'side-label';
-      lbl.textContent = 'Inteligencia Artificial';
+const SEED={"settings":{"yellowThreshold":70,"redThreshold":90,"targetOccupancy":75,"phone":""},"months":[]};
+const KEY='EURO_SMART_CEDI_43_STATE';
+const CASE_LOCAL_KEY='EURO_SMART_CEDI_43_LOCAL_CASES';
+let serviceCases=[];let casePhotoDraft=[];
+const roleNames={admin:'Administrador',ventas:'Ventas',produccion:'Producción',logistica:'Logística',servicio:'Servicio al Cliente'};
+const roleFields={admin:['pronostico','inventario','produccion','capacidad','capacidadProduccionMaxima','ventasReales'],ventas:['pronostico','ventasReales'],produccion:['produccion','capacidadProduccionMaxima'],logistica:['inventario','capacidad'],servicio:[]};
+let app=null, auth={mode:'local',token:null,user:null,apiBase:''}, activeView='dashboard', localAudit=[];
+const $=id=>document.getElementById(id);
+const deep=x=>JSON.parse(JSON.stringify(x));
+const number=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const fmt=v=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:0}).format(number(v));
+const pct=v=>new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(number(v))+'%';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const monthName=m=>{const [y,mo]=m.split('-').map(Number);return new Intl.DateTimeFormat('es-CO',{month:'long',year:'numeric'}).format(new Date(y,mo-1,1)).replace(/^./,c=>c.toUpperCase())};
+const role=()=>auth.user?.role||'admin';
+const can=field=>auth.mode==='local'||roleFields[role()].includes(field);
+const current=()=>app.months[app.currentMonth];
+const log=(msg)=>{localAudit.unshift({at:new Date().toISOString(),by:auth.user?.fullName||'Usuario local',role:roleNames[role()]||'Local',msg});localAudit=localAudit.slice(0,25)};
+function freshState(){const sourceMonths=SEED.months.length?SEED.months:[{month:'2026-12',data:[],note:'Modo de demostración sin datos empresariales.',source:'Datos privados disponibles al iniciar sesión compartida.'}];const months=Object.fromEntries(sourceMonths.map(m=>[m.month,{...deep(m),version:0,updatedAt:null,updatedBy:'Carga inicial'}]));return {currentMonth:Object.keys(months).sort().at(-1)||'2026-12',settings:deep(SEED.settings),months}}
+function loadLocalCases(){try{return JSON.parse(localStorage.getItem(CASE_LOCAL_KEY)||'[]')}catch{return []}}
+function saveLocalCases(){localStorage.setItem(CASE_LOCAL_KEY,JSON.stringify(serviceCases))}
+function canManageCases(){return auth.mode==='local'||['admin','servicio'].includes(role())}
+function caseStatusClass(s){return ({'Pendiente':'pendiente','En revisión':'en-revision','En gestión':'en-gestion','Resuelto':'resuelto','Cerrado':'cerrado'})[s]||'pendiente'}
+function casePeriodName(m){if(!m)return 'Sin período';try{return monthName(m)}catch{return m}}
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.months&&x.settings)return x}catch{}return freshState()}
+function saveLocal(){localStorage.setItem(KEY,JSON.stringify(app))}
+function toast(msg,error=false){const t=$('toast');t.textContent=msg;t.classList.toggle('error',error);t.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.add('hidden'),4400)}
+function setLoginError(msg){$('loginError').textContent=msg;$('loginError').style.color=msg.startsWith('No fue')||msg.startsWith('Error')?'#b13a49':'#71849a'}
+function switchView(v){activeView=v;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='view-'+v));renderAll();window.scrollTo({top:0,behavior:'smooth'})}
+function stats(rows=current().data){const out={n:rows.length,forecast:0,inventory:0,production:0,capacity:0,projected:0,red:0,yellow:0,green:0,noCap:0,maxProduction:0,scheduledWithMax:0};const data=rows.map(p=>{const stock=number(p.inventario)+number(p.produccion)-number(p.pronostico);const occ=number(p.capacidad)>0?stock/number(p.capacidad)*100:null;const status=occ===null?'SIN':occ>=app.settings.redThreshold?'ROJO':occ>=app.settings.yellowThreshold?'AMARILLO':'VERDE';out.forecast+=number(p.pronostico);out.inventory+=number(p.inventario);out.production+=number(p.produccion);out.capacity+=number(p.capacidad);out.projected+=stock;if(status==='ROJO')out.red++;else if(status==='AMARILLO')out.yellow++;else if(status==='VERDE')out.green++;else out.noCap++;if(p.capacidadProduccionMaxima!==null&&p.capacidadProduccionMaxima!==undefined&&number(p.capacidadProduccionMaxima)>0){out.maxProduction+=number(p.capacidadProduccionMaxima);out.scheduledWithMax+=number(p.produccion)}return {...p,stock,occupancy:occ,status,overCapacity:stock>number(p.capacidad)}});out.occupancy=out.capacity>0?out.projected/out.capacity*100:null;out.freeCapacity=out.capacity-out.projected;out.plantUsage=out.maxProduction>0?out.scheduledWithMax/out.maxProduction*100:null;return {...out,data}}
+function forecastStats(rows=current().data){const known=rows.filter(p=>p.ventasReales!==null&&p.ventasReales!==undefined&&p.ventasReales!=='');const forecast=known.reduce((s,p)=>s+number(p.pronostico),0),actual=known.reduce((s,p)=>s+number(p.ventasReales),0),abs=known.reduce((s,p)=>s+Math.abs(number(p.ventasReales)-number(p.pronostico)),0),bias=known.reduce((s,p)=>s+number(p.ventasReales)-number(p.pronostico),0),wape=actual>0?abs/actual*100:null;return {captured:known.length,total:rows.length,forecast,actual,abs,bias,wape,accuracy:wape===null?null:Math.max(0,100-wape),known}}
+function monthKeys(){return Object.keys(app.months).sort()}
+function monthOption(){const sel=$('monthSelect');sel.innerHTML=monthKeys().map(m=>`<option value="${m}">${esc(monthName(m))}</option>`).join('');sel.value=app.currentMonth;$('dashMonthLabel').textContent=monthName(app.currentMonth);document.querySelectorAll('.month-label').forEach(e=>e.textContent=monthName(app.currentMonth))}
+function setSyncText(){const status=$('sideSync');status.classList.toggle('local',auth.mode==='local');status.innerHTML=auth.mode==='shared'?'<i></i> Sincronizado · servidor':'<i></i> Modo local · este navegador';$('userName').textContent=auth.user?.fullName||'Usuario local';$('userRole').textContent=(roleNames[role()]||'Local')+(auth.mode==='local'?' · local':'');$('userAvatar').textContent=(auth.user?.fullName||'U').trim().charAt(0).toUpperCase();$('connectionTag').textContent=auth.mode==='shared'?'CONECTADO':'LOCAL';$('connectionText').textContent=auth.mode==='shared'?'Los períodos se comparten mediante el servidor y PostgreSQL.':'Modo local: cambios guardados únicamente en este navegador.';$('apiBaseSettings').value=auth.apiBase||'';}
+function renderKpis(){const s=stats(),f=forecastStats();const cards=[['Ocupación proyectada',s.occupancy===null?'N/D':pct(s.occupancy),'Stock proyectado ÷ capacidad total','blue','◉'],['Stock proyectado',fmt(s.projected),'Inventario + producción programada − forecast','teal','▤'],['Ventas finiquitadas',f.captured?fmt(f.actual):'Pendiente',`${f.captured} de ${f.total} referencias registradas`,'green','✓'],['WAPE',f.wape===null?'Pendiente':pct(f.wape),'Error absoluto ponderado de ventas','purple','◎']];$('dashboardKpis').innerHTML=cards.map(([l,v,d,c,i])=>`<article class="panel kpi ${c}"><div class="kpi-top"><span class="kpi-label">${l}</span><span class="kpi-icon">${i}</span></div><div class="kpi-value">${v}</div><div class="kpi-foot">${d}</div></article>`).join('')}
+function renderOccupancy(){const s=stats(),v=s.occupancy??0,goal=number(app.settings.targetOccupancy);const color=v>=app.settings.redThreshold?'var(--red)':v>=goal?'var(--yellow)':'var(--green)';$('occupancyBlock').innerHTML=`<div class="occupancy-big" style="color:${color}">${s.occupancy===null?'N/D':pct(v)}</div><div class="muted small">Ocupación total proyectada</div><div class="meter"><span style="width:${Math.max(0,Math.min(100,v))}%;background:${color}"></span></div><div class="meter-meta"><span>0 %</span><strong>Meta ${pct(goal)}</strong><span>100 %</span></div><div class="two-metric" style="margin-top:18px"><div class="mini-metric"><label>Capacidad libre</label><strong>${fmt(s.freeCapacity)}</strong></div><div class="mini-metric"><label>Referencias críticas</label><strong style="color:var(--red)">${s.red+s.yellow}</strong></div></div><div class="helpbox">${v>goal?'La ocupación global supera la meta. Revisa programación de producción y plan de evacuación.':'La ocupación global está dentro de la meta del proyecto.'}</div>`}
+function renderPriorities(){const s=stats();const flagged=s.data.filter(p=>p.status==='ROJO'||p.status==='AMARILLO'||p.status==='SIN').sort((a,b)=>(b.occupancy??999)-(a.occupancy??999)).slice(0,7);$('priorityList').innerHTML=flagged.length?flagged.map(p=>`<div class="priority-item"><div class="priority-bar" style="background:${p.status==='ROJO'?'var(--red)':p.status==='AMARILLO'?'var(--yellow)':'#8b99a8'}"></div><div><div class="priority-name">${esc(p.producto)}</div><div class="priority-sub">${p.status==='ROJO'?'Requiere plan de evacuación':p.status==='AMARILLO'?'Validar despachos y producción':'Revisar capacidad declarada'} · ${esc(p.id)}</div></div><div class="priority-val">${p.occupancy===null?'Sin capacidad':pct(p.occupancy)}</div></div>`).join(''):'<div class="empty">No hay referencias en rojo ni amarillo.</div>';
+const f=forecastStats(),entries=[['Pronóstico de ventas',fmt(s.forecast)+' unidades'],['Ventas reales capturadas',f.captured+' / '+f.total+' referencias'],['Producción programada',fmt(s.production)+' unidades'],['Uso de capacidad de planta',s.plantUsage===null?'Pendiente de capacidad máxima':pct(s.plantUsage)],['Desviación neta de ventas',f.captured?(f.bias>0?'+':'')+fmt(f.bias)+' unidades':'Pendiente']];$('sopReadout').innerHTML=entries.map(([a,b])=>`<div class="priority-item"><div class="priority-bar" style="background:var(--blue)"></div><div class="priority-name">${a}</div><div class="priority-val">${b}</div></div>`).join('')}
+function renderMonthBars(){const keys=monthKeys();const items=keys.map(m=>({m,...stats(app.months[m].data)}));const max=Math.max(100,...items.map(x=>x.occupancy||0));$('monthBars').innerHTML=items.map(x=>`<div class="month-bar-wrap"><div class="month-bar-value">${pct(x.occupancy||0)}</div><div class="month-bar ${x.m===app.currentMonth?'current':''}" style="height:${Math.max(4,(x.occupancy||0)/max*145)}px" title="${esc(monthName(x.m))}: ${pct(x.occupancy||0)}"></div><div class="month-bar-label">${new Intl.DateTimeFormat('es-CO',{month:'short'}).format(new Date(Number(x.m.slice(0,4)),Number(x.m.slice(5,7))-1,1))} ${x.m.slice(2,4)}</div></div>`).join('')}
+function renderForecast(){const f=forecastStats(),cards=[['Ventas reales registradas',`${f.captured} / ${f.total}`,`${Math.round(f.captured/Math.max(1,f.total)*100)} % de cobertura`,'blue'],['Pronóstico comparable',fmt(f.forecast),'Solo referencias con venta real capturada','purple'],['Ventas finiquitadas',fmt(f.actual),'Suma del dato real registrado','green'],['Error absoluto',fmt(f.abs),'Suma de |real − pronóstico|','amber'],['WAPE',f.wape===null?'Pendiente':pct(f.wape),'Menor es mejor','red'],['Precisión aproximada',f.accuracy===null?'Pendiente':pct(f.accuracy),'100 % − WAPE; indicador agregado','teal']];$('forecastKpis').innerHTML=cards.map(([l,v,d,c])=>`<article class="panel kpi ${c}"><div class="kpi-top"><span class="kpi-label">${l}</span><span class="kpi-icon">◎</span></div><div class="kpi-value">${v}</div><div class="kpi-foot">${d}</div></article>`).join('');$('salesCaptureTag').textContent=`${f.captured} / ${f.total} capturadas`;$('forecastPermission').textContent=role()==='ventas'||role()==='admin'?'Tu perfil puede actualizar el pronóstico y las ventas finiquitadas. Los demás perfiles pueden consultar.':'Tu perfil tiene acceso de consulta a forecast y ventas finiquitadas.';renderForecastRows();$('forecastFoot').textContent=f.captured?`Sesgo neto (ventas reales − pronóstico): ${f.bias>0?'+':''}${fmt(f.bias)} unidades. WAPE = ${pct(f.wape||0)} sobre las ${f.captured} referencias con ventas reales.`:'No se han registrado ventas reales en este período. El indicador de precisión aparecerá después de cargar las ventas finiquitadas.'}
+function renderForecastRows(){const q=($('forecastSearch').value||'').toLocaleLowerCase('es'),filter=$('forecastFilter').value;const rows=current().data.filter(p=>p.producto.toLocaleLowerCase('es').includes(q));const filtered=rows.filter(p=>{const known=p.ventasReales!==null&&p.ventasReales!==undefined&&p.ventasReales!=='';const d=number(p.ventasReales)-number(p.pronostico);return filter==='all'||(filter==='pending'&&!known)||(filter==='over'&&known&&d>0)||(filter==='under'&&known&&d<0)||(filter==='equal'&&known&&d===0)});$('forecastRows').innerHTML=filtered.map(p=>{const known=p.ventasReales!==null&&p.ventasReales!==undefined&&p.ventasReales!=='';const d=known?number(p.ventasReales)-number(p.pronostico):null,abs=known?Math.abs(d):null,err=known&&number(p.ventasReales)>0?abs/number(p.ventasReales)*100:null;const editable=can('ventasReales');const forecastEditable=can('pronostico');let reading=!known?'Pendiente':d>0?'Venta sobre forecast':d<0?'Venta bajo forecast':'Coincide';return `<tr><td class="product-cell">${esc(p.producto)}<div class="rowid">${esc(p.id)}</div></td><td><input class="number-input" type="number" min="0" step="1" data-id="${esc(p.id)}" data-field="pronostico" value="${number(p.pronostico)}" ${forecastEditable?'':'disabled'}></td><td><input class="number-input" type="number" min="0" step="1" placeholder="Pendiente" data-id="${esc(p.id)}" data-field="ventasReales" value="${known?esc(p.ventasReales):''}" ${editable?'':'disabled'}></td><td class="${d>0?'variance-pos':d<0?'variance-neg':''}">${known?(d>0?'+':'')+fmt(d):'Pendiente'}</td><td>${known?fmt(abs):'—'}</td><td>${known?(err===null?'N/D':pct(err)):'—'}</td><td><span class="tag">${reading}</span></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No hay referencias para este filtro.</td></tr>'}
+function renderCedi(){const s=stats();const cards=[['Referencias críticas',s.red+s.yellow,'Rojas y amarillas','red'],['Capacidad disponible',fmt(s.freeCapacity),'Capacidad menos stock proyectado','blue'],['Stock sobre capacidad',fmt(Math.max(0,-s.freeCapacity)),'Exceso agregado si es negativo','amber'],['Uso de capacidad de planta',s.plantUsage===null?'Pendiente':pct(s.plantUsage),'Requiere capacidad máxima diligenciada','purple']];$('cediKpis').innerHTML=cards.map(([l,v,d,c])=>`<article class="panel kpi ${c}"><div class="kpi-top"><span class="kpi-label">${l}</span><span class="kpi-icon">▤</span></div><div class="kpi-value">${v}</div><div class="kpi-foot">${d}</div></article>`).join('');$('cediPermission').textContent=`Perfil ${roleNames[role()]||'Local'}: `+(role()==='admin'?'puede editar todos los campos y agregar referencias.':role()==='logistica'?'puede editar inventario actual y capacidad de almacenamiento.':role()==='produccion'?'puede editar producción programada y capacidad máxima de planta.':role()==='ventas'?'puede consultar inventario y editar forecast y ventas reales en su módulo.':'puede consultar información logística; gestiona novedades en Servicio al Cliente.');renderCediRows()}
+function renderCediRows(){const q=($('cediSearch').value||'').toLocaleLowerCase('es'),filter=$('cediStatus').value;const s=stats();const rows=s.data.filter(p=>p.producto.toLocaleLowerCase('es').includes(q)&&(filter==='all'||p.status===filter));$('cediRows').innerHTML=rows.map(p=>`<tr><td class="product-cell">${esc(p.producto)}<div class="rowid">${esc(p.id)}</div></td><td><input class="number-input" type="number" min="0" step="1" data-id="${esc(p.id)}" data-field="inventario" value="${number(p.inventario)}" ${can('inventario')?'':'disabled'}></td><td><input class="number-input" type="number" min="0" step="1" data-id="${esc(p.id)}" data-field="produccion" value="${number(p.produccion)}" ${can('produccion')?'':'disabled'}></td><td>${fmt(p.pronostico)}</td><td style="font-weight:850;color:${p.overCapacity?'var(--red)':'var(--ink)'}">${fmt(p.stock)}</td><td><input class="number-input" type="number" min="0" step="1" data-id="${esc(p.id)}" data-field="capacidad" value="${number(p.capacidad)}" ${can('capacidad')?'':'disabled'}></td><td>${p.occupancy===null?'—':pct(p.occupancy)}</td><td><input class="number-input" type="number" min="0" step="1" placeholder="Opcional" data-id="${esc(p.id)}" data-field="capacidadProduccionMaxima" value="${p.capacidadProduccionMaxima??''}" ${can('capacidadProduccionMaxima')?'':'disabled'}></td><td><span class="status-pill ${p.status}">${p.status==='ROJO'?'ROJO':p.status==='AMARILLO'?'AMARILLO':p.status==='VERDE'?'VERDE':'SIN CAP.'}</span></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No se encontraron referencias.</td></tr>'}
+function renderHistory(){const keys=monthKeys();$('historyCards').innerHTML=keys.map(m=>{const x=app.months[m],s=stats(x.data),f=forecastStats(x.data);return `<article class="history-card"><div class="eyebrow">${m===app.currentMonth?'Período activo':'Corte histórico'}</div><h3>${esc(monthName(m))}</h3><div class="big">${s.occupancy===null?'N/D':pct(s.occupancy)}</div><p>Ocupación proyectada · ${s.n} referencias</p><p>Stock: <strong>${fmt(s.projected)}</strong> · Inventario: <strong>${fmt(s.inventory)}</strong></p><p>Semáforo: <strong style="color:var(--red)">${s.red} rojas</strong> · <strong style="color:var(--yellow)">${s.yellow} amarillas</strong> · <strong style="color:var(--green)">${s.green} verdes</strong></p><p>WAPE: <strong>${f.wape===null?'Pendiente':pct(f.wape)}</strong> · Ventas capturadas ${f.captured}/${f.total}</p><p>Actualizado por: <strong>${esc(x.updatedBy||'Carga inicial')}</strong></p></article>`}).join('');$('historyRows').innerHTML=keys.slice().reverse().map(m=>{const x=app.months[m],s=stats(x.data),f=forecastStats(x.data);return `<tr><td style="text-align:left;font-weight:800">${esc(monthName(m))}${m===app.currentMonth?' <span class="tag">ACTIVO</span>':''}<div class="rowid">${x.updatedAt?'Últ. actualización '+new Date(x.updatedAt).toLocaleString('es-CO'):'Histórico inicial'}</div></td><td>${s.n}</td><td>${fmt(s.inventory)}</td><td>${fmt(s.projected)}</td><td>${s.occupancy===null?'—':pct(s.occupancy)}</td><td>${s.red}</td><td>${s.yellow}</td><td>${s.green}</td><td>${f.wape===null?'—':pct(f.wape)}</td><td>${f.captured}/${f.total}</td><td>${esc(x.updatedBy||'Carga inicial')}</td><td><button class="btn small" data-open-month="${m}">Abrir</button></td></tr>`}).join('')}
 
-      const btn = document.createElement('button');
-      btn.id = 'es-ai-nav-btn';
-      btn.type = 'button';
-      btn.className = 'nav-btn';
-      btn.innerHTML = `<span class="ico">✦</span><span>EURO-SMART AI</span>`;
-      btn.onclick = () => document.getElementById('es-ai-panel').classList.toggle('open');
+function renderService(){
+  const all=serviceCases||[];const periodSelect=$('casePeriodFilter');const chosen=periodSelect.value||'all';const known=[...new Set(all.map(c=>c.period).filter(Boolean))].sort().reverse();
+  periodSelect.innerHTML='<option value="all">Todos los períodos</option>'+known.map(m=>`<option value="${esc(m)}">${esc(casePeriodName(m))}</option>`).join('');periodSelect.value=known.includes(chosen)?chosen:'all';
+  const period=periodSelect.value,scope=period==='all'?all:all.filter(c=>c.period===period),status=$('caseStatusFilter')?.value||'all',type=$('caseTypeFilter')?.value||'all',cat=$('caseCategoryFilter')?.value||'all',q=($('caseSearch')?.value||'').toLocaleLowerCase('es');
+  const visible=scope.filter(c=>(status==='all'||c.estado===status)&&(type==='all'||(c.tipoPQRSF||'Por clasificar')===type)&&(cat==='all'||c.categoria===cat)&&[c.nombre,c.celular,c.correo,c.novedad,c.referencia,c.pedidoFactura,c.id,c.tipoPQRSF].some(v=>String(v||'').toLocaleLowerCase('es').includes(q)));
+  const pending=scope.filter(c=>c.estado==='Pendiente').length,review=scope.filter(c=>c.estado==='En revisión'||c.estado==='En gestión').length,resolved=scope.filter(c=>c.estado==='Resuelto'||c.estado==='Cerrado').length,positive=scope.filter(c=>['Sugerencia','Felicitación'].includes(c.tipoPQRSF)).length;
+  const closeRate=scope.length?Math.round(resolved/scope.length*100):0;
+  const cards=[['Total de registros',scope.length,'Peticiones y experiencias recibidas','blue'],['Pendientes',pending,'Aún no se inicia la gestión','amber'],['En revisión / gestión',review,'Casos que están siendo atendidos','purple'],['Resueltos / cerrados',resolved,`${closeRate}% del período`,'green'],['Aportes positivos',positive,'Sugerencias y felicitaciones','teal']];
+  $('serviceKpis').innerHTML=cards.map(([l,v,d,color])=>`<article class="panel kpi ${color}"><div class="kpi-top"><span class="kpi-label">${l}</span><span class="kpi-icon">${color==='green'?'✓':color==='teal'?'✦':'◉'}</span></div><div class="kpi-value">${fmt(v)}</div><div class="kpi-foot">${d}</div></article>`).join('');
+  $('serviceCountTag').textContent=`${visible.length} de ${scope.length} registros`;
+  $('servicePermission').textContent=auth.mode==='local'?'Modo local: los registros de prueba se guardan solo en este navegador. Para compartir el trabajo, inicia sesión en el espacio del equipo.':canManageCases()?'Puedes registrar PQRSF, asignar responsables, añadir gestiones y documentar resultados.':'Tu perfil puede consultar los registros; para crearlos o modificarlos solicita acceso al perfil Servicio al Cliente.';
+  $('newCaseBtn').disabled=!canManageCases();$('refreshCasesBtn').textContent=auth.mode==='shared'?'↻ Actualizar registros':'↻ Actualizar locales';
+  $('serviceRows').innerHTML=visible.map(c=>{const photosArr=c.photos||[],photo=photosArr[0]?.dataUrl,typeName=c.tipoPQRSF||'Por clasificar';return `<tr><td class="case-contact"><strong>${esc(c.id)}</strong><div>${esc(c.nombre)}</div><div class="case-subline">${esc(casePeriodName(c.period))}</div></td><td><span class="pqrsf-pill">${esc(typeName)}</span></td><td class="case-contact">${esc(c.celular||'Sin celular')}<div class="case-subline">${esc(c.correo||'Sin correo')}</div></td><td class="case-issue">${esc(c.novedad)}${c.referencia?`<div class="case-subline">Ref.: ${esc(c.referencia)}</div>`:''}</td><td>${esc(c.categoria||'Por clasificar')}</td><td>${photo?`<button class="case-thumb-button" type="button" data-open-photo aria-label="Ampliar fotografía"><img class="case-thumb" src="${photo}" alt="Evidencia del caso ${esc(c.id)}"></button><div class="case-subline">${photosArr.length} foto(s) · ampliar</div>`:c.photoStatus==='declarada_sin_referencia'?'<span class="tag">Sin referencia</span>':'<span class="tag">Sin adjunto</span>'}</td><td><span class="case-status ${caseStatusClass(c.estado)}">${esc(c.estado||'Pendiente')}</span><div class="case-subline case-priority">${esc(c.prioridad||'Sin definir')}</div></td><td>${esc(c.responsable||'Por asignar')}</td><td><button class="btn small" data-edit-case="${esc(c.id)}">${canManageCases()?'Gestionar':'Consultar'}</button></td></tr>`}).join('')||`<tr><td colspan="9" class="empty">${auth.mode==='local'?'El modo local no contiene los casos privados importados. Inicia sesión en el espacio compartido para consultarlos.':'No hay registros que coincidan con los filtros.'}</td></tr>`;
+  $('serviceFoot').textContent=scope.length?`${period==='all'?'Todos los períodos':casePeriodName(period)} · ${scope.filter(c=>(c.photos||[]).length>0).length} registros con fotografía · ${scope.filter(c=>c.estado==='Resuelto'||c.estado==='Cerrado').length} resueltos o cerrados · ${scope.filter(c=>(c.tipoPQRSF||'Por clasificar')==='Por clasificar').length} por clasificar.`:'Todavía no hay registros en este período.';
+  const typeOrder=['Petición','Queja','Reclamo','Sugerencia','Felicitación','Por clasificar'];const maxType=Math.max(1,...typeOrder.map(t=>scope.filter(c=>(c.tipoPQRSF||'Por clasificar')===t).length));
+  $('caseTypeBreakdown').innerHTML=typeOrder.map(t=>{const n=scope.filter(c=>(c.tipoPQRSF||'Por clasificar')===t).length;if(!n&&t!=='Por clasificar')return '';return `<div class="case-breakdown-row"><span>${esc(t)}</span><div class="case-breakdown-track"><i style="width:${n/maxType*100}%"></i></div><strong>${n}</strong></div>`}).join('')||'<div class="empty">No hay información para mostrar.</div>';
+  const withOwner=scope.filter(c=>String(c.responsable||'').trim()).length,withLogs=scope.filter(c=>(c.gestiones||[]).length>0).length,withSolution=scope.filter(c=>String(c.solucion||'').trim()).length,positiveCases=scope.filter(c=>['Sugerencia','Felicitación'].includes(c.tipoPQRSF)).length;
+  $('caseManagementSummary').innerHTML=[['Con responsable',withOwner],['Con historial de gestión',withLogs],['Con resultado documentado',withSolution],['Sugerencias y felicitaciones',positiveCases]].map(([label,value])=>`<div class="case-result"><strong>${fmt(value)}</strong><span>${label}</span></div>`).join('');
+  const categories={};scope.forEach(c=>{const k=c.categoria||'Por clasificar';categories[k]=(categories[k]||0)+1});$('caseCategoryBreakdown').innerHTML=Object.entries(categories).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="priority-item"><div class="priority-bar" style="background:var(--teal)"></div><div class="priority-name">${esc(k)}</div><div class="priority-val">${v}</div></div>`).join('')||'<div class="empty">No hay categorías registradas.</div>';
+  $('servicePeriodLabel').textContent=period==='all'?'Todos los períodos':casePeriodName(period);
+}
+ function caseFieldValue(id,v){$(id).value=v??''}
+function renderCasePhotoPreview(){const list=casePhotoDraft||[];const editable=canManageCases();$('casePhotoPreview').innerHTML=list.length?list.map((p,i)=>`<div class="case-photo-item"><img class="case-photo-thumb" data-open-photo src="${p.dataUrl}" alt="Evidencia ${i+1}" title="${esc(p.name)}">${editable?`<button type="button" class="case-photo-remove" data-remove-case-photo="${i}">Quitar</button>`:''}</div>`).join(''):'<div class="case-photo-empty">No hay fotografías adjuntas.</div>'}
+function renderCaseTimeline(items=[]){const logs=Array.isArray(items)?[...items].reverse():[];$('caseTimeline').innerHTML=logs.length?logs.map(g=>{const stamp=g.fecha?new Date(g.fecha).toLocaleString('es-CO'):'Fecha no indicada';return `<div class="case-timeline-item"><strong>${esc(g.usuario||'Equipo')} · ${esc(g.estado||'Actualización')}</strong><small>${esc(stamp)}</small><p>${esc(g.detalle||'Gestión actualizada')}</p></div>`}).join(''):'<div class="small muted">Todavía no hay gestiones registradas.</div>'}
+function openPhotoLightbox(src,alt='Evidencia fotográfica'){if(!src)return;$('photoLightboxImage').src=src;$('photoLightboxImage').alt=alt;$('photoLightbox').classList.remove('hidden')}
+function closePhotoLightbox(){$('photoLightbox').classList.add('hidden');$('photoLightboxImage').removeAttribute('src')}
+function openCaseModal(id=null){if(!canManageCases()&&id===null){toast('Tu perfil solo puede consultar los registros.',true);return}const c=id?serviceCases.find(x=>x.id===id):null;casePhotoDraft=deep(c?.photos||[]);$('caseModalTitle').textContent=c?'Gestionar registro '+c.id:'Registrar PQRSF';$('caseModalEyebrow').textContent=c?`Registro original · fila ${c.sourceRow||'—'}`:'Nuevo registro de atención';$('caseId').value=c?.id||'';caseFieldValue('caseName',c?.nombre||'');caseFieldValue('casePhone',c?.celular||'');caseFieldValue('caseEmail',c?.correo||'');caseFieldValue('casePeriod',c?.period||app.currentMonth);caseFieldValue('casePQRSFType',c?(c.tipoPQRSF||'Por clasificar'):'');caseFieldValue('caseChannel',c?.canalRecepcion||'');caseFieldValue('caseReference',c?.referencia||'');caseFieldValue('caseOrder',c?.pedidoFactura||'');caseFieldValue('caseCategory',c?.categoria||'Por clasificar');caseFieldValue('casePriority',c?(c.prioridad||''):'Media');caseFieldValue('caseStatus',c?.estado||'Pendiente');caseFieldValue('caseOwner',c?.responsable||'');caseFieldValue('caseReceivedDate',c?.fechaRecepcion||'');caseFieldValue('caseClosedDate',c?.fechaCierre||'');caseFieldValue('caseNovelty',c?.novedad||'');caseFieldValue('caseDescription',c?.descripcionAdicional||'');caseFieldValue('caseResolution',c?.solucion||'');caseFieldValue('caseManagementNote','');$('casePhotos').value='';const readonly=!canManageCases();['caseName','casePhone','caseEmail','casePeriod','casePQRSFType','caseChannel','caseReference','caseOrder','caseCategory','casePriority','caseStatus','caseOwner','caseReceivedDate','caseClosedDate','caseNovelty','caseDescription','caseResolution','caseManagementNote','casePhotos'].forEach(k=>$(k).disabled=readonly);$('saveCaseBtn').classList.toggle('hidden',readonly);renderCaseTimeline(c?.gestiones||[]);renderCasePhotoPreview();$('caseModal').classList.remove('hidden')}
+ async function resizePhoto(file){if(!file.type.startsWith('image/'))throw new Error('Solo se permiten archivos de imagen.');if(file.size>8*1024*1024)throw new Error('Cada imagen original debe pesar menos de 8 MB.');const bitmap=await createImageBitmap(file);const max=1600,scale=Math.min(1,max/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return {name:file.name.slice(0,120),dataUrl:canvas.toDataURL('image/jpeg',.82)}}
+async function saveCase(){if(!canManageCases()){toast('Tu perfil no tiene permiso para gestionar registros.',true);return}const existingId=$('caseId').value;const old=existingId?serviceCases.find(x=>x.id===existingId):null;const payload={period:$('casePeriod').value,nombre:$('caseName').value.trim(),celular:$('casePhone').value.trim(),correo:$('caseEmail').value.trim(),tipoPQRSF:$('casePQRSFType').value,canalRecepcion:$('caseChannel').value,referencia:$('caseReference').value.trim(),pedidoFactura:$('caseOrder').value.trim(),categoria:$('caseCategory').value,prioridad:$('casePriority').value,estado:$('caseStatus').value,responsable:$('caseOwner').value.trim(),fechaRecepcion:$('caseReceivedDate').value||null,fechaCierre:$('caseClosedDate').value||null,novedad:$('caseNovelty').value.trim(),descripcionAdicional:$('caseDescription').value.trim(),solucion:$('caseResolution').value.trim(),gestionNueva:$('caseManagementNote').value.trim(),photos:deep(casePhotoDraft)};if(!payload.nombre||!payload.novedad||!payload.tipoPQRSF){toast('Completa el nombre, el tipo PQRSF y la descripción.',true);return}try{const newFiles=[...$('casePhotos').files];for(const f of newFiles){if(payload.photos.length>=4)throw new Error('Cada registro permite máximo 4 fotografías.');payload.photos.push(await resizePhoto(f))}if(auth.mode==='shared'){const response=old?await api('/api/service-cases/'+encodeURIComponent(old.id),{method:'PUT',body:JSON.stringify({expectedVersion:old.version||1,data:payload})}):await api('/api/service-cases',{method:'POST',body:JSON.stringify(payload)});const saved=response.case;if(old){const idx=serviceCases.findIndex(x=>x.id===old.id);serviceCases[idx]=saved}else serviceCases.unshift(saved)}else{const now=new Date().toISOString(),by=auth.user?.fullName||'Usuario local';if(old){const idx=serviceCases.findIndex(x=>x.id===old.id);const logs=[...(old.gestiones||[])];const note=payload.gestionNueva||(old.estado!==payload.estado?`Cambio de estado: ${old.estado||'Sin estado'} → ${payload.estado}`:'');if(note)logs.push({fecha:now,usuario:by,estado:payload.estado,detalle:note});const saved={...old,...payload,gestiones:logs,version:(old.version||0)+1,updatedAt:now};delete saved.gestionNueva;serviceCases[idx]=saved}else{const saved={...payload,id:'LOCAL-'+Date.now().toString(36).toUpperCase(),gestiones:[{fecha:now,usuario:by,estado:payload.estado,detalle:payload.gestionNueva||'Registro inicial'}],version:1,createdAt:now};delete saved.gestionNueva;serviceCases.unshift(saved)}saveLocalCases()}$('caseModal').classList.add('hidden');renderService();toast(old?'Registro actualizado.':'PQRSF registrado correctamente.')}catch(e){toast(e.message||'No fue posible guardar el registro.',true)}}
+ async function refreshServiceCases(){if(auth.mode!=='shared'){serviceCases=loadLocalCases();renderService();toast('Casos locales actualizados.');return}try{const r=await api('/api/service-cases');serviceCases=r.cases||[];renderService();toast('Novedades actualizadas desde el servidor.')}catch(e){toast('No fue posible actualizar las novedades: '+e.message,true)}}
 
-      const bottom = side.querySelector('.side-bottom');
-      if (bottom) {
-        side.insertBefore(lbl, bottom);
-        side.insertBefore(btn, bottom);
-      } else {
-        side.appendChild(lbl);
-        side.appendChild(btn);
-      }
-    };
-    injectBtn();
-    setInterval(injectBtn, 1200);
-  })();
-
-  function detectEuroSession() {
-    let token = '';
-    let apiUrl = 'https://euro-smart-cedi.onrender.com';
-    const stores = [window.localStorage, window.sessionStorage];
-    for (const s of stores) {
-      try {
-        for (let i = 0; i < s.length; i++) {
-          const k = s.key(i);
-          const v = String(s.getItem(k) || '');
-          if (v.includes('onrender.com')) {
-            const m = v.match(/https:\/\/[a-zA-Z0-9.-]+\.onrender\.com/);
-            if (m && m.at(0)) apiUrl = m.at(0);
-          }
-          if (!token && /^[A-Za-z0-9_-]{40,80}$/.test(v.trim())) token = v.trim();
-          if (!token && v.startsWith('{')) {
-            const obj = JSON.parse(v);
-            if (obj && typeof obj.token === 'string' && obj.token.length > 20) token = obj.token;
-            if (obj && typeof obj.apiUrl === 'string' && obj.apiUrl.startsWith('http')) apiUrl = obj.apiUrl;
-          }
-        }
-      } catch (_) {}
-    }
-    return { token, apiUrl: String(apiUrl).replace(/\/$/, '') };
-  }
-
-  async function sendEuroAI(q) {
-    if (!q || !q.trim()) return;
-    const chat = document.getElementById('es-ai-chat');
-    const u = document.createElement('div');
-    u.className = 'es-msg me';
-    u.textContent = q;
-    chat.appendChild(u);
-
-    const b = document.createElement('div');
-    b.className = 'es-msg ai';
-    b.textContent = 'Consultando datos del CEDI con Gemini...';
-    chat.appendChild(b);
-    chat.scrollTop = chat.scrollHeight;
-
-    const { token, apiUrl } = detectEuroSession();
-    if (!token) {
-      b.textContent = 'Inicia sesión en el espacio compartido para consultar los datos con EURO-SMART AI.';
-      return;
-    }
-
-    const monthOpt = Array.from(document.querySelectorAll('select option:checked'))
-      .map(o => o.value)
-      .find(v => /^\d{4}-\d{2}$/.test(v)) || '';
-
-    try {
-      const r = await fetch(`${apiUrl}/api/ai-copilot`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ question: q, month: monthOpt })
-      });
-      const d = await r.json();
-      b.textContent = r.ok ? d.reply : (d.error || 'No se pudo obtener respuesta de Gemini.');
-    } catch (e) {
-      b.textContent = 'Error de conexión con el servidor (' + (e.message || 'red') + '). Verifica que Render esté en Live.';
-    }
-    chat.scrollTop = chat.scrollHeight;
-  }
-<!-- === MÓDULO INTEGRADO: EURO-SMART AI (GEMINI) === -->
-<style>
-  #es-ai-nav-btn {
-    margin-top: 6px;
-    background: linear-gradient(90deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.24));
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    color: #ffffff;
-  }
-  #es-ai-nav-btn:hover { background: linear-gradient(90deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.4)); }
-  #es-ai-panel {
-    position: fixed; left: 252px; bottom: 20px; width: 410px; max-width: calc(100vw - 32px);
-    background: #ffffff; border: 1px solid #dbe3ee; border-radius: 18px;
-    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24); z-index: 99999;
-    display: none; flex-direction: column; overflow: hidden;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
-  #es-ai-panel.open { display: flex; }
-  @media (max-width: 860px) { #es-ai-panel { left: 16px; right: 16px; width: auto; bottom: 16px; } }
-  .es-ai-head {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
-    color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-  }
-  .es-ai-id { display: flex; align-items: center; gap: 11px; }
-  .es-ai-badge { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.12); display: grid; place-items: center; }
-  .es-ai-title { font-size: 14px; font-weight: 700; display: block; }
-  .es-ai-sub { font-size: 11px; color: #cbd5e1; display: block; margin-top: 1px; }
-  #es-ai-chat { padding: 14px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; font-size: 13px; line-height: 1.5; }
-  .es-msg { padding: 10px 13px; border-radius: 13px; max-width: 90%; white-space: pre-wrap; word-break: break-word; }
-  .es-msg.ai { background: #ffffff; border: 1px solid #e2e8f0; color: #0f172a; align-self: flex-start; }
-  .es-msg.me { background: #1d4ed8; color: #ffffff; align-self: flex-end; }
-  .es-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #ffffff; border-top: 1px solid #eef2f6; }
-  .es-chips button { font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; cursor: pointer; white-space: nowrap; }
-  .es-ai-form { display: flex; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; }
-  .es-ai-form input { flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font-size: 13px; outline: none; }
-  .es-ai-form button { background: #1d4ed8; color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .es-ai-foot { font-size: 10.5px; color: #64748b; text-align: center; padding: 6px 10px; background: #f8fafc; border-top: 1px solid #eef2f6; }
-</style>
-
-<div id="es-ai-panel">
-  <div class="es-ai-head">
-    <div class="es-ai-id">
-      <div class="es-ai-badge">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.5 7.4 16.6 11.5 22 12C16.6 12.5 12.5 16.6 12 22C11.5 16.6 7.4 12.5 2 12C7.4 11.5 11.5 7.4 12 2Z" fill="#60A5FA"/></svg>
-      </div>
-      <div>
-        <span class="es-ai-title">EURO-SMART AI · Gemini</span>
-        <span class="es-ai-sub">Copiloto CEDI &amp; PQRSF · Eurocerámica</span>
-      </div>
-    </div>
-    <button type="button" onclick="document.getElementById('es-ai-panel').classList.remove('open')" style="background:none;border:none;color:#cbd5e1;font-size:18px;cursor:pointer;">✕</button>
-  </div>
-  <div id="es-ai-chat">
-    <div class="es-msg ai">¡Hola, equipo! Soy <strong>EURO-SMART AI</strong>, el copiloto inteligente integrado en nuestro sistema. Puedo analizar la saturación del CEDI, revisar desviaciones de ventas o redactar respuestas para PQRSF.</div>
-  </div>
-  <div class="es-chips">
-    <button type="button" onclick="sendEuroAI('Analiza la ocupación del período activo, dime qué referencias están en rojo o amarillo y qué acciones recomiendas.')">📊 Riesgos CEDI</button>
-    <button type="button" onclick="sendEuroAI('Resume las mayores desviaciones entre ventas reales y pronóstico del período activo.')">📈 Desviaciones</button>
-    <button type="button" onclick="sendEuroAI('Resume las PQRSF pendientes y redacta una respuesta cordial modelo para el cliente.')">🎧 Gestión PQRSF</button>
-    <button type="button" onclick="sendEuroAI('Redacta un resumen ejecutivo corto para enviar por WhatsApp al comité S&OP.')">💬 Reporte S&amp;OP</button>
-  </div>
-  <form class="es-ai-form" onsubmit="event.preventDefault(); const i=document.getElementById('es-ai-q'); sendEuroAI(i.value); i.value='';">
-    <input id="es-ai-q" type="text" placeholder="Consulta sobre inventario, ventas o PQRSF..." />
-    <button type="submit">Enviar</button>
-  </form>
-  <div class="es-ai-foot">Integrado con Gemini API · Co-creado con Logística Eurocerámica</div>
-</div>
-
-<script>
-  (function mountEuroAINav() {
-    const injectBtn = () => {
-      const side = document.querySelector('.sidebar');
-      if (!side || document.getElementById('es-ai-nav-btn')) return;
-      const lbl = document.createElement('div');
-      lbl.className = 'side-label';
-      lbl.textContent = 'Inteligencia Artificial';
-      const btn = document.createElement('button');
-      btn.id = 'es-ai-nav-btn';
-      btn.type = 'button';
-      btn.className = 'nav-btn';
-      btn.innerHTML = '<span class="ico">✦</span><span>EURO-SMART AI</span>';
-      btn.onclick = () => document.getElementById('es-ai-panel').classList.toggle('open');
-      const bottom = side.querySelector('.side-bottom');
-      if (bottom) { side.insertBefore(lbl, bottom); side.insertBefore(btn, bottom); }
-      else { side.appendChild(lbl); side.appendChild(btn); }
-    };
-    injectBtn();
-    setInterval(injectBtn, 1200);
-  })();
-
-  function detectEuroSession() {
-    let token = '';
-    let apiUrl = 'https://euro-smart-cedi.onrender.com';
-    for (const s of [window.localStorage, window.sessionStorage]) {
-      try {
-        for (let i = 0; i < s.length; i++) {
-          const v = String(s.getItem(s.key(i)) || '');
-          if (v.includes('onrender.com')) {
-            const m = v.match(/https:\/\/[a-zA-Z0-9.-]+\.onrender\.com/);
-            if (m && m.at(0)) apiUrl = m.at(0);
-          }
-          if (!token && /^[A-Za-z0-9_-]{40,80}$/.test(v.trim())) token = v.trim();
-          if (!token && v.startsWith('{')) {
-            const obj = JSON.parse(v);
-            if (obj && typeof obj.token === 'string' && obj.token.length > 20) token = obj.token;
-            if (obj && typeof obj.apiUrl === 'string' && obj.apiUrl.startsWith('http')) apiUrl = obj.apiUrl;
-          }
-        }
-      } catch (_) {}
-    }
-    return { token, apiUrl: String(apiUrl).replace(/\/$/, '') };
-  }
-
-  async function sendEuroAI(q) {
-    if (!q || !q.trim()) return;
-    const chat = document.getElementById('es-ai-chat');
-    const u = document.createElement('div');
-    u.className = 'es-msg me';
-    u.textContent = q;
-    chat.appendChild(u);
-
-    const b = document.createElement('div');
-    b.className = 'es-msg ai';
-    b.textContent = 'Consultando datos del CEDI con Gemini...';
-    chat.appendChild(b);
-    chat.scrollTop = chat.scrollHeight;
-
-    const { token, apiUrl } = detectEuroSession();
-    if (!token) {
-      b.textContent = 'Inicia sesión en el espacio compartido para consultar los datos con EURO-SMART AI.';
-      return;
-    }
-
-    const monthOpt = Array.from(document.querySelectorAll('select option:checked')).map(o => o.value).find(v => /^\d{4}-\d{2}$/.test(v)) || '';
-    try {
-      const r = await fetch(`${apiUrl}/api/ai-copilot`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ question: q, month: monthOpt })
-      });
-      const d = await r.json();
-      b.textContent = r.ok ? d.reply : (d.error || 'No se pudo obtener respuesta de Gemini.');
-    } catch (e) {
-      b.textContent = 'Error de conexión con el servidor (' + (e.message || 'red') + ').';
-    }
-    chat.scrollTop = chat.scrollHeight;
-  }
+function renderData(){const s=stats(),f=forecastStats();const duplicates=current().data.map(p=>p.producto).filter((n,i,a)=>a.indexOf(n)!==i);const missing=current().data.filter(p=>!p.producto||!Number.isFinite(Number(p.pronostico))||!Number.isFinite(Number(p.inventario))).length;const zeroCap=current().data.filter(p=>number(p.capacidad)<=0).length;$('dataQuality').innerHTML=[['Referencias cargadas',s.n],['Ventas reales capturadas',`${f.captured}/${f.total}`],['Nombres repetidos preservados',[...new Set(duplicates)].length],['Referencias sin capacidad',zeroCap],['Filas con datos críticos faltantes',missing]].map(([a,b])=>`<div class="priority-item"><div class="priority-bar" style="background:var(--teal)"></div><div class="priority-name">${a}</div><div class="priority-val">${b}</div></div>`).join('');$('activityLog').innerHTML=localAudit.slice(0,8).map(x=>`<div class="priority-item"><div class="priority-bar" style="background:var(--blue)"></div><div><div class="priority-name">${esc(x.msg)}</div><div class="priority-sub">${esc(x.by)} · ${new Date(x.at).toLocaleString('es-CO')}</div></div></div>`).join('')||'<div class="empty">No hay actividad en esta sesión.</div>'}
+function renderSettings(){const s=app.settings;$('yellowThreshold').value=s.yellowThreshold;$('redThreshold').value=s.redThreshold;$('targetOccupancy').value=s.targetOccupancy;$('phoneInput').value=s.phone||'';const admin=role()==='admin'||auth.mode==='local';$('phoneInput').disabled=!admin;$('userAdminPanel').classList.toggle('hidden',!(auth.mode==='shared'&&role()==='admin'));$('nextMonthBtn').disabled=auth.mode==='shared'&&role()!=='admin';$('newProductBtn').disabled=auth.mode==='shared'&&role()!=='admin';$('saveSettingsBtn').disabled=!admin;$('yellowThreshold').disabled=!admin;$('redThreshold').disabled=!admin;$('targetOccupancy').disabled=!admin;$('apiBaseSettings').value=auth.apiBase||'';$('reconnectBtn').textContent=auth.mode==='shared'?'Actualizar conexión':'Conectar servidor';if(auth.mode==='shared'&&role()==='admin'&&activeView==='settings')loadUsers().catch(()=>{});}
+function renderAll(){if(!app)return;monthOption();setSyncText();renderKpis();renderOccupancy();renderPriorities();renderMonthBars();renderForecast();renderCedi();renderHistory();renderService();renderData();renderSettings()}
+async function api(path,options={}){const headers={'Content-Type':'application/json',...(options.headers||{})};if(auth.token)headers.Authorization='Bearer '+auth.token;const r=await fetch(auth.apiBase.replace(/\/$/,'')+path,{...options,headers});let body={};try{body=await r.json()}catch{}if(!r.ok)throw new Error(body.error||`Error ${r.status}`);return body}
+async function fetchRemoteState(){const data=await api('/api/bootstrap');const months={};for(const m of data.months||[])months[m.month]={month:m.month,data:m.data,note:m.note||'',source:m.source||'',version:m.version||0,updatedAt:m.updatedAt||m.updated_at||null,updatedBy:m.updatedBy||m.updated_by||'Equipo'};if(!Object.keys(months).length)throw new Error('La base de datos no tiene períodos iniciales. Solicita al administrador revisar la instalación del servidor.');app={currentMonth:months[app?.currentMonth]?app.currentMonth:Object.keys(months).sort().at(-1),settings:data.settings||deep(SEED.settings),months};const cases=await api('/api/service-cases');serviceCases=cases.cases||[];saveLocal();renderAll()}
+async function loginShared(){const base=$('apiBaseLogin').value.trim().replace(/\/$/,'');const username=$('usernameLogin').value.trim();const password=$('passwordLogin').value;if(!base||!username||!password){setLoginError('Ingresa URL, usuario y contraseña para acceder al espacio compartido.');return}$('sharedLoginBtn').disabled=true;$('sharedLoginBtn').textContent='Conectando…';try{const r=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});const body=await r.json();if(!r.ok)throw new Error(body.error||'No fue posible iniciar sesión.');auth={mode:'shared',token:body.token,user:body.user,apiBase:base};sessionStorage.setItem('EURO_SMART_TOKEN',body.token);sessionStorage.setItem('EURO_SMART_USER',JSON.stringify(body.user));localStorage.setItem('EURO_SMART_API_BASE',base);app=freshState();await fetchRemoteState();$('loginScreen').classList.add('hidden');$('appShell').classList.remove('hidden');setLoginError('');toast(`Bienvenido, ${body.user.fullName}. Espacio compartido conectado.`)}catch(e){sessionStorage.removeItem('EURO_SMART_TOKEN');sessionStorage.removeItem('EURO_SMART_USER');sessionStorage.removeItem('EURO_SMART_TOKEN');sessionStorage.removeItem('EURO_SMART_USER');auth={mode:'local',token:null,user:null,apiBase:''};setLoginError('No fue posible conectar: '+e.message)}finally{$('sharedLoginBtn').disabled=false;$('sharedLoginBtn').textContent='Ingresar al espacio compartido →'}}
+function loginLocal(){auth={mode:'local',token:null,user:{username:'demo',fullName:'Usuario local',role:'admin'},apiBase:''};app=loadLocal();serviceCases=loadLocalCases();$('loginScreen').classList.add('hidden');$('appShell').classList.remove('hidden');renderAll();toast('Modo local activo. Los cambios y casos de prueba solo se guardan en este navegador.')}
+async function logout(){if(auth.mode==='shared'){try{await api('/api/auth/logout',{method:'POST',body:'{}'})}catch{}}sessionStorage.removeItem('EURO_SMART_TOKEN');sessionStorage.removeItem('EURO_SMART_USER');auth={mode:'local',token:null,user:null,apiBase:''};app=null;serviceCases=[];$('appShell').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('passwordLogin').value=''}
+async function saveMonth(){const m=current();if(auth.mode==='local'){m.updatedAt=new Date().toISOString();m.updatedBy=auth.user?.fullName||'Usuario local';m.version=(m.version||0)+1;saveLocal();log('Guardó el corte de '+monthName(app.currentMonth));renderAll();toast('Corte guardado en este navegador.');return true}try{const result=await api('/api/months/'+app.currentMonth,{method:'PUT',body:JSON.stringify({expectedVersion:m.version||0,data:m.data,note:m.note||'',source:m.source||''})});m.version=result.version;m.updatedAt=result.updatedAt;m.updatedBy=result.updatedBy||auth.user.fullName;log('Guardó '+monthName(app.currentMonth)+' en el servidor');saveLocal();renderAll();toast('Período guardado y compartido con el equipo.');return true}catch(e){if(e.message.toLowerCase().includes('conflict')||e.message.includes('409')){try{await fetchRemoteState()}catch{}toast('Otro usuario modificó este período. Se cargó la versión más reciente; revisa y vuelve a aplicar tu cambio.',true)}else toast('No se pudo guardar en el servidor: '+e.message,true);return false}}
+async function commitField(input){const id=input.dataset.id,field=input.dataset.field,p=current().data.find(x=>x.id===id);if(!p)return;if(!can(field)){toast('Tu perfil no tiene permiso para modificar este campo.',true);renderAll();return}const raw=input.value.trim();let value;if(raw===''&&(field==='capacidadProduccionMaxima'||field==='ventasReales'))value=null;else value=Number(raw);if(value!==null&&(!Number.isFinite(value)||value<0)){toast('Ingresa un número válido, igual o mayor que cero.',true);input.focus();return}const previous=p[field];if(previous===value)return;p[field]=value;const ok=await saveMonth();if(!ok){p[field]=previous;renderAll()}else{if(activeView==='forecast')renderForecast();if(activeView==='cedi')renderCedi();renderKpis();renderOccupancy();renderPriorities();renderMonthBars()}}
+function nextMonthKey(m){const [y,mo]=m.split('-').map(Number),d=new Date(y,mo,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+async function createNextMonth(){if(auth.mode==='shared'&&role()!=='admin'){toast('Solo Administrador puede crear un nuevo período compartido.',true);return}const origin=app.currentMonth,target=nextMonthKey(origin);if(app.months[target]){if(!confirm(`${monthName(target)} ya existe. ¿Abrir ese período?`))return;app.currentMonth=target;renderAll();switchView('cedi');return}const previous=stats().data;const data=previous.map(p=>({id:p.id,producto:p.producto,pronostico:number(p.pronostico),inventario:p.stock,produccion:0,capacidad:number(p.capacidad),ventasReales:null,capacidadProduccionMaxima:p.capacidadProduccionMaxima??null,sourceRow:p.sourceRow??null}));app.months[target]={month:target,data,note:`Período creado desde ${monthName(origin)}. Inventario precargado con stock proyectado anterior; validar contra conteo físico.`,source:'Continuidad mensual EURO-SMART CEDI 4.4',version:0,updatedAt:null,updatedBy:'Pendiente de guardar'};app.currentMonth=target;try{if(auth.mode==='shared'){const fresh=app.months[target];const result=await api('/api/months/'+target,{method:'PUT',body:JSON.stringify({expectedVersion:0,data:fresh.data,note:fresh.note,source:fresh.source})});fresh.version=result.version;fresh.updatedAt=result.updatedAt;fresh.updatedBy=result.updatedBy||auth.user.fullName}else saveLocal();log('Creó el período '+monthName(target));renderAll();switchView('cedi');toast(`${monthName(target)} creado. El inventario se precargó como estimación; valida inventario físico y registra la producción programada.`)}catch(e){delete app.months[target];app.currentMonth=origin;toast('No se pudo crear el período: '+e.message,true);renderAll()}}
+function csvCell(v){const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"'}
+function download(text,name,type){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function exportCurrent(){const s=stats(),heads=['ID','Producto o referencia','Pronóstico ventas','Inventario actual','Producción programada','Capacidad máxima planta','Capacidad almacenamiento','Ventas realizadas','Desviación real - pronóstico','Stock proyectado','Ocupación %','Estado'];const rows=s.data.map(p=>[p.id,p.producto,p.pronostico,p.inventario,p.produccion,p.capacidadProduccionMaxima??'',p.capacidad,p.ventasReales??'',p.ventasReales==null?'':number(p.ventasReales)-number(p.pronostico),p.stock,p.occupancy??'',p.status]);download('\ufeff'+[heads,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n'),`EURO_SMART_CEDI_${app.currentMonth}.csv`,'text/csv;charset=utf-8');toast('Archivo CSV exportado.')}
+function backup(){download(JSON.stringify(app,null,2),`EURO_SMART_CEDI_4_2_respaldo_${new Date().toISOString().slice(0,10)}.json`,'application/json');toast('Respaldo descargado.')}
+function normalize(h){return String(h??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function parseCSV(text){const first=text.split(/\r?\n/)[0]||'';const delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(c===delim&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x!==''))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x!==''))rows.push(row);return rows}
+function parseLocaleNumber(raw){if(typeof raw==='number')return raw;let s=String(raw??'').trim().replace(/\s/g,'');if(!s)return 0;if(s.includes('.')&&s.includes(',')){s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}else if(s.includes(',')&&!s.includes('.')){s=s.replace(',','.')}else if(s.includes('.')&&/^[-+]?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}return Number(s)}
+function mapImport(rows){if(!rows.length)throw new Error('El archivo no contiene filas.');const headers=rows[0].map(normalize);const ix=(terms)=>headers.findIndex(h=>terms.some(t=>h.includes(t)));const col={name:ix(['producto','referencia']),forecast:ix(['pronostico']),inventory:ix(['inventario actual','inventario']),production:ix(['produccion programada','capacidad de produccion','produccion']),capacity:ix(['capacidad de almacenamiento','capacidad almacenamiento']),actual:ix(['ventas realizadas','ventas finiquitadas','venta finiquitada','ventas reales','venta real','ventas ejecutadas']),maxprod:ix(['capacidad maxima planta','capacidad maxima de produccion'])};if(col.name<0||col.forecast<0||col.inventory<0||col.production<0||col.capacity<0)throw new Error('Faltan columnas obligatorias. Se requieren producto, pronóstico, inventario, producción programada y capacidad de almacenamiento.');const out=[];for(let i=1;i<rows.length;i++){const r=rows[i];if(!r||!r[col.name])continue;const n=(j,nullable=false)=>{if(j<0||r[j]===''||r[j]===undefined)return nullable?null:0;const z=parseLocaleNumber(r[j]);if(!Number.isFinite(z)||z<0)throw new Error(`Valor numérico inválido en fila ${i+1}.`);return z};out.push({id:`I${String(i+1).padStart(3,'0')}`,producto:String(r[col.name]).trim(),pronostico:n(col.forecast),inventario:n(col.inventory),produccion:n(col.production),capacidad:n(col.capacity),ventasReales:n(col.actual,true),capacidadProduccionMaxima:n(col.maxprod,true),sourceRow:i+1})}if(!out.length)throw new Error('No se encontraron registros de productos debajo de los encabezados.');return out}
+async function importFile(){const file=$('importFile').files[0];if(!file){toast('Selecciona un archivo primero.',true);return}try{let rows;if(file.name.toLowerCase().endsWith('.csv'))rows=parseCSV(await file.text());else{await loadSheetJS();if(!window.XLSX)throw new Error('No se pudo cargar el lector Excel. Guarda el archivo como CSV e inténtalo de nuevo.');const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})}const mapped=mapImport(rows);if(!confirm(`Se importarán ${mapped.length} referencias en ${monthName(app.currentMonth)}. Se reemplazarán solamente los datos de este período. ¿Continuar?`))return;if(auth.mode==='shared'&&role()!=='admin')throw new Error('La sustitución masiva de un período requiere perfil Administrador. Los perfiles de área pueden editar sus campos permitidos.');const old=current().data;current().data=mapped;current().source=`Importado: ${file.name}`;current().note='Importación desde Excel/CSV; revisar validación antes del cierre.';const ok=await saveMonth();if(!ok){current().data=old;return}log(`Importó ${mapped.length} filas desde ${file.name}`);renderAll();toast(`Importación completada: ${mapped.length} referencias.`)}catch(e){toast(e.message,true)}finally{$('importFile').value=''}}
+function loadSheetJS(){return new Promise(resolve=>{if(window.XLSX)return resolve(true);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s)})}
+async function restoreBackup(file){try{if(auth.mode==='shared'&&role()!=='admin')throw new Error('Solo el administrador puede restaurar datos en el espacio compartido.');const b=JSON.parse(await file.text());if(!b.months||!b.settings)throw new Error('El archivo no parece ser un respaldo EURO-SMART válido.');if(!confirm('La restauración reemplazará los períodos que coincidan. ¿Continuar?'))return;if(auth.mode==='local'){app=b;saveLocal()}else{for(const [m,x] of Object.entries(b.months)){const currentVersion=app.months[m]?.version||0;const res=await api('/api/months/'+m,{method:'PUT',body:JSON.stringify({expectedVersion:currentVersion,data:x.data,note:x.note||'',source:x.source||'Respaldo restaurado'})});x.version=res.version;x.updatedAt=res.updatedAt;x.updatedBy=res.updatedBy||auth.user.fullName}app.settings=b.settings;await api('/api/settings',{method:'PUT',body:JSON.stringify(app.settings)});await fetchRemoteState()}renderAll();toast('Respaldo restaurado.')}catch(e){toast(e.message,true)}finally{$('restoreFile').value=''}}
+function whatsappMessage(){const s=stats(),f=forecastStats(),flags=s.data.filter(p=>p.status==='ROJO'||p.status==='AMARILLO').sort((a,b)=>(b.occupancy||0)-(a.occupancy||0)).slice(0,10);let m=`🚨 EURO-SMART CEDI 4.4 | ALERTA LOGÍSTICA\nPeríodo: ${monthName(app.currentMonth)}\n\nOcupación proyectada: ${pct(s.occupancy||0)}\nStock proyectado: ${fmt(s.projected)} unidades\nCapacidad almacenamiento: ${fmt(s.capacity)} unidades\nSemáforo: 🔴 ${s.red} rojas · 🟡 ${s.yellow} amarillas · 🟢 ${s.green} verdes\nForecast vs. real: ${f.wape===null?'Pendiente':'WAPE '+pct(f.wape)}\n\nReferencias prioritarias:\n`;m+=flags.length?flags.map(p=>`${p.status==='ROJO'?'🔴':'🟡'} ${p.producto}: ${pct(p.occupancy||0)} · stock ${fmt(p.stock)} / capacidad ${fmt(p.capacidad)}`).join('\n'):'No hay referencias en rojo o amarillo.';m+='\n\nRevisar acciones con Logística, Ventas y Producción.';return m}
+async function openWhatsApp(){const msg=whatsappMessage();if(auth.mode==='shared'){try{const s=stats(),f=forecastStats(),top=s.data.filter(p=>p.status==='ROJO'||p.status==='AMARILLO').sort((a,b)=>(b.occupancy||0)-(a.occupancy||0)).slice(0,3).map(p=>p.producto+' '+pct(p.occupancy||0)).join('; ')||'Sin referencias críticas';const sent=await api('/api/whatsapp-alert',{method:'POST',body:JSON.stringify({text:msg,metrics:{month:monthName(app.currentMonth),occupancy:pct(s.occupancy||0),red:s.red,yellow:s.yellow,summary:top}})});if(sent.ok){toast('Meta aceptó la solicitud de alerta. Verifica el estado de entrega en WhatsApp Business.');return}}catch(e){if(!String(e.message).toLowerCase().includes('no está configurada')){toast('No se pudo enviar automáticamente: '+e.message,true);return}}}const phone=String(app.settings.phone||'').replace(/\D/g,'');if(!phone){toast('Configura el número de WhatsApp en Configuración antes de enviar.',true);return}const full=phone.startsWith('57')?phone:'57'+phone;window.open(`https://wa.me/${full}?text=${encodeURIComponent(msg)}`,'_blank','noopener,noreferrer');toast('Se abrió WhatsApp con el resumen preparado. Debes pulsar Enviar.')}
+async function saveSettings(){if(auth.mode==='shared'&&role()!=='admin'){toast('Solo Administrador puede cambiar reglas globales.',true);return}const y=number($('yellowThreshold').value),r=number($('redThreshold').value),t=number($('targetOccupancy').value),phone=$('phoneInput').value.replace(/\D/g,'');if(!(y>0&&y<r&&r<=100&&t>0&&t<100)){toast('Revisa los umbrales y la meta de ocupación.',true);return}app.settings={...app.settings,yellowThreshold:y,redThreshold:r,targetOccupancy:t,phone};if(auth.mode==='shared'){try{await api('/api/settings',{method:'PUT',body:JSON.stringify(app.settings)})}catch(e){toast('No se pudo guardar la configuración: '+e.message,true);return}}else saveLocal();renderAll();toast('Configuración guardada.')}
+async function createUser(){if(auth.mode!=='shared'||role()!=='admin'){toast('La gestión de usuarios requiere Administrador conectado al servidor.',true);return}const user={username:$('newUserName').value.trim(),fullName:$('newFullName').value.trim(),password:$('newUserPassword').value,role:$('newUserRole').value};try{await api('/api/users',{method:'POST',body:JSON.stringify(user)});$('newUserName').value='';$('newFullName').value='';$('newUserPassword').value='';await loadUsers();toast('Usuario creado correctamente.')}catch(e){toast(e.message,true)}}
+async function loadUsers(){if(auth.mode!=='shared'||role()!=='admin')return;try{const data=await api('/api/users');$('usersList').innerHTML=(data.users||[]).map(u=>`<div class="priority-item"><div class="priority-bar" style="background:var(--teal)"></div><div><div class="priority-name">${esc(u.fullName)}</div><div class="priority-sub">${esc(u.username)} · ${esc(roleNames[u.role]||u.role)}</div></div><span class="tag">ACTIVO</span></div>`).join('')||'<div class="empty">No hay usuarios.</div>'}catch(e){$('usersList').innerHTML=`<div class="small muted">${esc(e.message)}</div>`}}
+async function testConnection(){const base=$('apiBaseSettings').value.trim().replace(/\/$/,'');if(!base){toast('Escribe la URL del backend.',true);return}try{const r=await fetch(base+'/health');const b=await r.json();if(!r.ok||!b.ok)throw new Error(b.error||'Servidor no disponible');toast(`Conexión correcta. PostgreSQL: ${b.database?'conectado':'pendiente'}.`)}catch(e){toast('No se pudo comprobar la conexión: '+e.message,true)}}
+async function reconnect(){const base=$('apiBaseSettings').value.trim().replace(/\/$/,'');if(!base){toast('Escribe la URL del backend y luego cierra sesión para iniciar sesión compartida.',true);return}localStorage.setItem('EURO_SMART_API_BASE',base);$('apiBaseLogin').value=base;await logout();toast('URL guardada. Inicia sesión con tu usuario del equipo.')}
+function addProduct(){if(auth.mode==='shared'&&role()!=='admin'){toast('Solo Administrador puede agregar referencias.',true);return}$('productModal').classList.remove('hidden');$('newProductName').focus()}
+async function confirmAddProduct(){const name=$('newProductName').value.trim();if(!name){toast('Ingresa el nombre de la referencia.',true);return}const p={id:'N'+Date.now().toString(36).toUpperCase(),producto:name,pronostico:number($('newProductForecast').value),inventario:number($('newProductInventory').value),produccion:number($('newProductProduction').value),capacidad:number($('newProductCapacity').value),ventasReales:null,capacidadProduccionMaxima:null};current().data.push(p);$('productModal').classList.add('hidden');const ok=await saveMonth();if(!ok)current().data.pop();else{log('Agregó referencia: '+name);renderAll();toast('Referencia agregada.')}}
+async function sync(){if(auth.mode!=='shared'){toast('Estás en modo local. Para sincronizar, conecta el servidor compartido.',true);return}try{await fetchRemoteState();toast('Datos actualizados desde el servidor.')}catch(e){toast('No se pudo sincronizar: '+e.message,true)}}
+// Event listeners
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('sharedLoginBtn').addEventListener('click',loginShared);$('localLoginBtn').addEventListener('click',loginLocal);$('passwordLogin').addEventListener('keydown',e=>{if(e.key==='Enter')loginShared()});$('logoutBtn').addEventListener('click',logout);$('monthSelect').addEventListener('change',e=>{app.currentMonth=e.target.value;saveLocal();renderAll()});$('syncBtn').addEventListener('click',sync);$('saveCutBtn').addEventListener('click',saveMonth);$('saveMonthBtn')?.addEventListener('click',saveMonth);$('alertBtn').addEventListener('click',openWhatsApp);$('testWhatsappBtn').addEventListener('click',openWhatsApp);$('forecastSearch').addEventListener('input',renderForecastRows);$('forecastFilter').addEventListener('change',renderForecastRows);$('forecastRows').addEventListener('change',e=>{const i=e.target.closest('input[data-field]');if(i)commitField(i)});$('cediSearch').addEventListener('input',renderCediRows);$('cediStatus').addEventListener('change',renderCediRows);$('cediRows').addEventListener('change',e=>{const i=e.target.closest('input[data-field]');if(i)commitField(i)});$('nextMonthBtn').addEventListener('click',createNextMonth);$('historyRows').addEventListener('click',e=>{const b=e.target.closest('[data-open-month]');if(b){app.currentMonth=b.dataset.openMonth;saveLocal();switchView('dashboard')}});$('exportForecastBtn').addEventListener('click',exportCurrent);$('exportCediBtn').addEventListener('click',exportCurrent);$('backupBtn').addEventListener('click',backup);$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());$('restoreFile').addEventListener('change',e=>{if(e.target.files[0])restoreBackup(e.target.files[0])});$('importBtn').addEventListener('click',importFile);$('newProductBtn').addEventListener('click',addProduct);$('cancelProductBtn').addEventListener('click',()=>$('productModal').classList.add('hidden'));$('confirmProductBtn').addEventListener('click',confirmAddProduct);$('saveSettingsBtn').addEventListener('click',saveSettings);$('createUserBtn').addEventListener('click',createUser);$('testConnectionBtn').addEventListener('click',testConnection);$('reconnectBtn').addEventListener('click',reconnect);
+$('newCaseBtn').addEventListener('click',()=>openCaseModal());$('refreshCasesBtn').addEventListener('click',refreshServiceCases);$('cancelCaseBtn').addEventListener('click',()=>$('caseModal').classList.add('hidden'));$('saveCaseBtn').addEventListener('click',saveCase);['caseSearch','casePeriodFilter','caseTypeFilter','caseStatusFilter','caseCategoryFilter'].forEach(id=>$(id).addEventListener(id==='caseSearch'?'input':'change',renderService));$('casePhotos').addEventListener('change',async e=>{try{for(const f of [...e.target.files]){if(casePhotoDraft.length>=4)throw new Error('Cada registro permite máximo 4 fotografías.');casePhotoDraft.push(await resizePhoto(f))}renderCasePhotoPreview()}catch(err){toast(err.message,true)}e.target.value=''});$('casePhotoPreview').addEventListener('click',e=>{const b=e.target.closest('[data-remove-case-photo]');if(b){const i=Number(b.dataset.removeCasePhoto);if(Number.isInteger(i)&&i>=0&&i<casePhotoDraft.length){casePhotoDraft.splice(i,1);renderCasePhotoPreview()}return}const img=e.target.closest('[data-open-photo]');if(img)openPhotoLightbox(img.src,img.alt)});$('serviceRows').addEventListener('click',e=>{const img=e.target.closest('[data-open-photo]');if(img){e.preventDefault();openPhotoLightbox(img.querySelector('img')?.src||img.src,img.querySelector('img')?.alt||'Evidencia fotográfica');return}const b=e.target.closest('[data-edit-case]');if(b)openCaseModal(b.dataset.editCase)});$('closePhotoLightbox').addEventListener('click',closePhotoLightbox);$('photoLightbox').addEventListener('click',e=>{if(e.target.id==='photoLightbox')closePhotoLightbox()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoLightbox()});
+// Use saved server URL; access tokens live only for the current browser tab.
+$('apiBaseLogin').value=localStorage.getItem('EURO_SMART_API_BASE')||'';
+(async function resumeSession(){const token=sessionStorage.getItem('EURO_SMART_TOKEN'),userText=sessionStorage.getItem('EURO_SMART_USER'),base=localStorage.getItem('EURO_SMART_API_BASE')||'';if(!token||!userText||!base)return;try{auth={mode:'shared',token,user:JSON.parse(userText),apiBase:base};app=freshState();await fetchRemoteState();$('loginScreen').classList.add('hidden');$('appShell').classList.remove('hidden');toast('Sesión compartida restaurada.')}catch(e){sessionStorage.removeItem('EURO_SMART_TOKEN');sessionStorage.removeItem('EURO_SMART_USER');auth={mode:'local',token:null,user:null,apiBase:''};console.warn('No se pudo restaurar sesión',e)}})();
 </script>
-
-
-
+</body></html>
