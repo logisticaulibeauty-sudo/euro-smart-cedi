@@ -278,4 +278,150 @@ $('newCaseBtn').addEventListener('click',()=>openCaseModal());$('refreshCasesBtn
 $('apiBaseLogin').value=localStorage.getItem('EURO_SMART_API_BASE')||'';
 (async function resumeSession(){const token=sessionStorage.getItem('EURO_SMART_TOKEN'),userText=sessionStorage.getItem('EURO_SMART_USER'),base=localStorage.getItem('EURO_SMART_API_BASE')||'';if(!token||!userText||!base)return;try{auth={mode:'shared',token,user:JSON.parse(userText),apiBase:base};app=freshState();await fetchRemoteState();$('loginScreen').classList.add('hidden');$('appShell').classList.remove('hidden');toast('Sesión compartida restaurada.')}catch(e){sessionStorage.removeItem('EURO_SMART_TOKEN');sessionStorage.removeItem('EURO_SMART_USER');auth={mode:'local',token:null,user:null,apiBase:''};console.warn('No se pudo restaurar sesión',e)}})();
 </script>
-</body></html>
+<!-- === MÓDULO INTEGRADO: EURO-SMART AI (GEMINI) === -->
+<style>
+  #es-ai-nav-btn {
+    margin-top: 6px;
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.28), rgba(139, 92, 246, 0.24));
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    color: #ffffff;
+  }
+  #es-ai-nav-btn:hover { background: linear-gradient(90deg, rgba(59, 130, 246, 0.45), rgba(139, 92, 246, 0.4)); }
+  #es-ai-panel {
+    position: fixed; left: 252px; bottom: 20px; width: 410px; max-width: calc(100vw - 32px);
+    background: #ffffff; border: 1px solid #dbe3ee; border-radius: 18px;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24); z-index: 99999;
+    display: none; flex-direction: column; overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #es-ai-panel.open { display: flex; }
+  @media (max-width: 860px) { #es-ai-panel { left: 16px; right: 16px; width: auto; bottom: 16px; } }
+  .es-ai-head {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #312e81 100%);
+    color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .es-ai-id { display: flex; align-items: center; gap: 11px; }
+  .es-ai-badge { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.12); display: grid; place-items: center; }
+  .es-ai-title { font-size: 14px; font-weight: 700; display: block; }
+  .es-ai-sub { font-size: 11px; color: #cbd5e1; display: block; margin-top: 1px; }
+  #es-ai-chat { padding: 14px; height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; font-size: 13px; line-height: 1.5; }
+  .es-msg { padding: 10px 13px; border-radius: 13px; max-width: 90%; white-space: pre-wrap; word-break: break-word; }
+  .es-msg.ai { background: #ffffff; border: 1px solid #e2e8f0; color: #0f172a; align-self: flex-start; }
+  .es-msg.me { background: #1d4ed8; color: #ffffff; align-self: flex-end; }
+  .es-chips { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; background: #ffffff; border-top: 1px solid #eef2f6; }
+  .es-chips button { font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #1e293b; cursor: pointer; white-space: nowrap; }
+  .es-ai-form { display: flex; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; }
+  .es-ai-form input { flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 11px; font-size: 13px; outline: none; }
+  .es-ai-form button { background: #1d4ed8; color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .es-ai-foot { font-size: 10.5px; color: #64748b; text-align: center; padding: 6px 10px; background: #f8fafc; border-top: 1px solid #eef2f6; }
+</style>
+
+<div id="es-ai-panel">
+  <div class="es-ai-head">
+    <div class="es-ai-id">
+      <div class="es-ai-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.5 7.4 16.6 11.5 22 12C16.6 12.5 12.5 16.6 12 22C11.5 16.6 7.4 12.5 2 12C7.4 11.5 11.5 7.4 12 2Z" fill="#60A5FA"/></svg>
+      </div>
+      <div>
+        <span class="es-ai-title">EURO-SMART AI · Gemini</span>
+        <span class="es-ai-sub">Copiloto CEDI &amp; PQRSF · Eurocerámica</span>
+      </div>
+    </div>
+    <button type="button" onclick="document.getElementById('es-ai-panel').classList.remove('open')" style="background:none;border:none;color:#cbd5e1;font-size:18px;cursor:pointer;">✕</button>
+  </div>
+  <div id="es-ai-chat">
+    <div class="es-msg ai">¡Hola, equipo! Soy <strong>EURO-SMART AI</strong>, el copiloto inteligente integrado en nuestro sistema. Puedo analizar la saturación del CEDI, revisar desviaciones de ventas o redactar respuestas para PQRSF.</div>
+  </div>
+  <div class="es-chips">
+    <button type="button" onclick="sendEuroAI('Analiza la ocupación del período activo, dime qué referencias están en rojo o amarillo y qué acciones recomiendas.')">📊 Riesgos CEDI</button>
+    <button type="button" onclick="sendEuroAI('Resume las mayores desviaciones entre ventas reales y pronóstico del período activo.')">📈 Desviaciones</button>
+    <button type="button" onclick="sendEuroAI('Resume las PQRSF pendientes y redacta una respuesta cordial modelo para el cliente.')">🎧 Gestión PQRSF</button>
+    <button type="button" onclick="sendEuroAI('Redacta un resumen ejecutivo corto para enviar por WhatsApp al comité S&OP.')">💬 Reporte S&amp;OP</button>
+  </div>
+  <form class="es-ai-form" onsubmit="event.preventDefault(); const i=document.getElementById('es-ai-q'); sendEuroAI(i.value); i.value='';">
+    <input id="es-ai-q" type="text" placeholder="Consulta sobre inventario, ventas o PQRSF..." />
+    <button type="submit">Enviar</button>
+  </form>
+  <div class="es-ai-foot">Integrado con Gemini API · Co-creado con Logística Eurocerámica</div>
+</div>
+
+<script>
+  (function mountEuroAINav() {
+    const injectBtn = () => {
+      const side = document.querySelector('.sidebar');
+      if (!side || document.getElementById('es-ai-nav-btn')) return;
+      const lbl = document.createElement('div');
+      lbl.className = 'side-label';
+      lbl.textContent = 'Inteligencia Artificial';
+      const btn = document.createElement('button');
+      btn.id = 'es-ai-nav-btn';
+      btn.type = 'button';
+      btn.className = 'nav-btn';
+      btn.innerHTML = '<span class="ico">✦</span><span>EURO-SMART AI</span>';
+      btn.onclick = () => document.getElementById('es-ai-panel').classList.toggle('open');
+      const bottom = side.querySelector('.side-bottom');
+      if (bottom) { side.insertBefore(lbl, bottom); side.insertBefore(btn, bottom); }
+      else { side.appendChild(lbl); side.appendChild(btn); }
+    };
+    injectBtn();
+    setInterval(injectBtn, 1200);
+  })();
+
+  function detectEuroSession() {
+    let token = '';
+    let apiUrl = 'https://onrender.com';
+    for (const s of [window.localStorage, window.sessionStorage]) {
+      try {
+        for (let i = 0; i < s.length; i++) {
+          const v = String(s.getItem(s.key(i)) || '');
+          if (v.includes('onrender.com')) {
+            const m = v.match(/https:\/\/[a-zA-Z0-9.-]+\.onrender\.com/);
+            if (m && m.at(0)) apiUrl = m.at(0);
+          }
+          if (!token && /^[A-Za-z0-9_-]{40,80}$/.test(v.trim())) token = v.trim();
+          if (!token && v.startsWith('{')) {
+            const obj = JSON.parse(v);
+            if (obj && typeof obj.token === 'string' && obj.token.length > 20) token = obj.token;
+            if (obj && typeof obj.apiUrl === 'string' && obj.apiUrl.startsWith('http')) apiUrl = obj.apiUrl;
+          }
+        }
+      } catch (_) {}
+    }
+    return { token, apiUrl: String(apiUrl).replace(/\/$/, '') };
+  }
+
+  async function sendEuroAI(q) {
+    if (!q || !q.trim()) return;
+    const chat = document.getElementById('es-ai-chat');
+    const u = document.createElement('div');
+    u.className = 'es-msg me';
+    u.textContent = q;
+    chat.appendChild(u);
+
+    const b = document.createElement('div');
+    b.className = 'es-msg ai';
+    b.textContent = 'Consultando datos del CEDI con Gemini...';
+    chat.appendChild(b);
+    chat.scrollTop = chat.scrollHeight;
+
+    const { token, apiUrl } = detectEuroSession();
+    if (!token) {
+      b.textContent = 'Inicia sesión en el espacio compartido para consultar los datos con EURO-SMART AI.';
+      return;
+    }
+
+    const monthOpt = Array.from(document.querySelectorAll('select option:checked')).map(o => o.value).find(v => /^\d{4}-\d{2}$/.test(v)) || '';
+    try {
+      const r = await fetch(`${apiUrl}/api/ai-copilot`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ question: q, month: monthOpt })
+      });
+      const d = await r.json();
+      b.textContent = r.ok ? d.reply : (d.error || 'No se pudo obtener respuesta de Gemini.');
+    } catch (e) {
+      b.textContent = 'Error de conexión con el servidor (' + (e.message || 'red') + ').';
+    }
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
