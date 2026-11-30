@@ -83,6 +83,57 @@ res.status(500).json({error:'No fue posible procesar la consulta con EURO-SMART 
 }
 });
 // WhatsApp Cloud API
-app.post('/api/whatsapp-alert',requireAuth,rateLimit({windowMs:60601000,limit:8,standardHeaders:'draft-7',legacyHeaders:false}),async(req,res)=>{try{const token=process.env.WHATSAPP_TOKEN,id=process.env.WHATSAPP_PHONE_NUMBER_ID,to=String(process.env.WHATSAPP_TO||'573005946560').replace(/\D/g,'');if(!token||!id)return res.status(503).json({error:'WhatsApp Cloud API no está configurada en el servidor.'});const text=String(req.body?.text||'').trim();if(!text||text.length>3500)return res.status(400).json({error:'Mensaje vacío o demasiado largo.'});const version=String(process.env.WHATSAPP_GRAPH_VERSION||'v26.0').replace(/^v?/,'v');const templateName=String(process.env.WHATSAPP_TEMPLATE_NAME||'').trim();const language=String(process.env.WHATSAPP_TEMPLATE_LANG||'es_CO').trim();let payload;if(templateName){const metrics=req.body?.metrics||{};const summary=String(metrics.summary||'Revisar referencias prioritarias').slice(0,240);payload={messaging_product:'whatsapp',to,type:'template',template:{name:templateName,language:{code:language},components:[{type:'body',parameters:[{type:'text',text:String(metrics.month||'Período no indicado')},{type:'text',text:String(metrics.occupancy||'N/D')},{type:'text',text:String(metrics.red??0)},{type:'text',text:String(metrics.yellow??0)},{type:'text',text:summary}]}]}};}else{payload={messaging_product:'whatsapp',recipient_type:'individual',to,type:'text',text:{preview_url:false,body:text}};}const response=await fetch(https://facebook.com{version}/${id}/messages,{method:'POST',headers:{Authorization:Bearer ${token},'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)return res.status(response.status).json({error:data.error?.message||'Meta rechazó el envío.',details:data.error?.code});res.json({ok:true,messageId:data.messages?.at(0)?.id||null,accepted:true});}catch(e){console.error(e);res.status(500).json({error:'Error enviando alerta por WhatsApp.'});}});
-app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:'Error del servidor.'});});
-init().then(()=>app.listen(PORT,()=>console.log(EURO-SMART CEDI API escuchando en ${PORT}))).catch(e=>{console.error('No fue posible iniciar:',e);process.exit(1);});
+// Copiloto EURO-SMART AI (Gemini) conectado en vivo a PostgreSQL
+app.post('/api/ai-copilot',requireAuth,rateLimit({windowMs:15*60*1000,limit:30,standardHeaders:'draft-7',legacyHeaders:false}),async(req,res)=>{
+  try{
+    const apiKey=process.env.GEMINI_API_KEY;
+    if(!apiKey)return res.status(503).json({error:'Falta configurar GEMINI_API_KEY en Render.'});
+    const question=String(req.body?.question||'').trim().slice(0,1500);
+    const month=String(req.body?.month||'').trim();
+    if(!question)return res.status(400).json({error:'Escribe una pregunta para el copiloto.'});
+
+    const [snapQ,casesQ,settingsQ]=await Promise.all([
+      month?pool.query('SELECT month,data,note FROM monthly_snapshots WHERE month=$1',[month]):pool.query('SELECT month,data,note FROM monthly_snapshots ORDER BY month DESC LIMIT 1'),
+      pool.query("SELECT id,period,data->>'tipoPQRSF' AS tipo,data->>'categoria' AS categoria,data->>'estado' AS estado,data->>'novedad' AS novedad,data->>'solucion' AS solucion FROM service_cases ORDER BY created_at DESC LIMIT 30"),
+      pool.query('SELECT data FROM app_settings WHERE id=1')
+    ]);
+
+    const snapshot=snapQ.rows.at(0)||{month:'N/D',data:[]};
+    const settings=settingsQ.rows.at(0)?.data||{yellowThreshold:70,redThreshold:90,targetOccupancy:75};
+    const rows=Array.isArray(snapshot.data)?snapshot.data:[];
+
+    const resumenInventario=rows.map(r=>{
+      const stockProy=Number(r.inventario||0)+Number(r.produccion||0)-Number(r.pronostico||0);
+      const ocup=r.capacidad>0?Math.round((stockProy/r.capacidad)*100):0;
+      const desv=r.ventasReales!==null&&r.ventasReales!==undefined?Number(r.ventasReales)-Number(r.pronostico||0):null;
+      return `${r.producto}: inv=${r.inventario}, prod=${r.produccion}, pron=${r.pronostico}, stockProy=${stockProy}, cap=${r.capacidad}, ocup=${ocup}%, ventasReales=${r.ventasReales??'pendiente'}, desv=${desv??'N/D'}`;
+    }).join('\n');
+
+    const systemPrompt=`Eres EURO-SMART AI (impulsado por Gemini), el copiloto inteligente co-creado junto al equipo de Logística de Eurocerámica en Guarne, Antioquia.
+Tu misión es ayudar a analizar la ocupación del CEDI, desviaciones de ventas vs pronóstico y gestión de PQRSF con datos reales y acciones concretas.
+Usa un tono cercano, claro, profesional y directo en español de Colombia.
+Reglas CEDI: Amarillo >= ${settings.yellowThreshold}%, Rojo >= ${settings.redThreshold}%, Meta global < ${settings.targetOccupancy}%.
+Período activo (${snapshot.month}):
+${resumenInventario}
+
+Últimas PQRSF registradas:
+${JSON.stringify(casesQ.rows)}`;
+
+    const response=await fetch(`https://googleapis.com{encodeURIComponent(apiKey)}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        systemInstruction:{parts:[{text:systemPrompt}]},
+        contents:[{role:'user',parts:[{text:question}]}]
+      })
+    });
+
+    const data=await response.json();
+    if(!response.ok)return res.status(response.status).json({error:data.error?.message||'Error consultando Gemini.'});
+    const reply=data.candidates?.at(0)?.content?.parts?.at(0)?.text||'No se generó respuesta.';
+    res.json({ok:true,reply,month:snapshot.month});
+  }catch(e){
+    console.error(e);
+    res.status(500).json({error:'No fue posible procesar la consulta con EURO-SMART AI.'});
+  }
+});
