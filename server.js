@@ -457,11 +457,16 @@ ${resumenInventario}
 Últimas PQRSF registradas:
 ${JSON.stringify(casesQ.rows)}`;
 
-const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+// Modelo configurable desde Render. Gemini 2.5 Flash ya no debe usarse en proyectos nuevos.
+    const model = String(process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
       body: JSON.stringify({
         systemInstruction: { parts: Array.of({ text: systemPrompt }) },
         contents: Array.of({ role: 'user', parts: Array.of({ text: question }) })
@@ -477,8 +482,11 @@ const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini
       return res.status(502).json({ error: `Gemini devolvió una respuesta inesperada (HTTP ${response.status}). Revisa la clave, el modelo y la conexión.` });
     }
     if (!response.ok) return res.status(response.status).json({ error: data.error?.message || 'Error consultando Gemini.' });
-    const reply = data.candidates?.at(0)?.content?.parts?.at(0)?.text || 'No se generó respuesta.';
-    res.json({ ok: true, reply, month: snapshot.month });
+    const reply = (data.candidates?.at(0)?.content?.parts || [])
+      .map(part => part.text || '')
+      .filter(Boolean)
+      .join('\n') || 'No se generó respuesta.';
+    res.json({ ok: true, reply, month: snapshot.month, model });
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'No fue posible procesar la consulta con EURO-SMART AI.' });
