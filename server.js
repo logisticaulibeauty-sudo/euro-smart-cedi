@@ -528,9 +528,9 @@ REGLAS OBLIGATORIAS:
 
 Perfil autenticado: ${role}. Período consultado: ${snapshot.month}.`;
 
-    const model = String(process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim();
-    const endpoint = ['https://', '://groq.com', '/openai/v1/chat/completions'].join('');
-    const apiResponse = await fetch(endpoint, {
+const model = String(process.env.GROQ_MODEL || 'llama-3.3-70b-versatile').trim();
+const endpoint = ['https://api.groq.com', '/openai/v1/chat/completions'].join('');
+const apiResponse = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
