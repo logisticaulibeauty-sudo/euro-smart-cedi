@@ -541,7 +541,7 @@ REGLAS OBLIGATORIAS:
 
 Perfil autenticado: ${role}. Período consultado: ${snapshot.month}.`;
 
-    const model = String(process.env.OPENAI_MODEL || 'gpt-6.2-sol').trim();
+    const model = String(process.env.OPENAI_MODEL || 'gpt-6.2-astra').trim();
     const apiResponse = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       headers: {
